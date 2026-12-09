@@ -1,25 +1,29 @@
 import { HomePage } from "@/components/home-page";
 import { JsonLd } from "@/components/json-ld";
+import { blockList, catalog } from "@/lib/content";
 import { faqLd } from "@/lib/faq";
 import { pageMeta } from "@/lib/seo";
 
 const description =
-  "Rotogravure cylinder plant in Umm Al Quwain. Master Printing Plate Industry engraves cylinders for flexible, pharmaceutical and tobacco packaging.";
+  "Rotogravure cylinder manufacturer in Umm Al Quwain. Gravure printing cylinders for flexible, pharmaceutical and tobacco packaging, plus laser gravure, for printers in the UAE.";
+
+export const instant = false;
 
 export const metadata = {
   ...pageMeta({
-    title: "Rotogravure cylinders in Umm Al Quwain",
+    title: "Rotogravure cylinder manufacturer in the UAE",
     description,
     path: "/",
   }),
-  title: { absolute: "Rotogravure cylinders in Umm Al Quwain · Master Roller UAE" },
+  title: { absolute: "Rotogravure cylinder manufacturer in the UAE · Master Roller" },
 };
 
-export default function Page() {
+export default async function Page() {
+  const [items, blocks] = await Promise.all([catalog(), blockList()]);
   return (
     <>
       <JsonLd data={faqLd} />
-      <HomePage />
+      <HomePage catalog={items} blocks={blocks} />
     </>
   );
 }

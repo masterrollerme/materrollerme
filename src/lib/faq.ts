@@ -3,7 +3,7 @@ import type { LocaleText } from "@/lib/products";
 export const faqs: { q: LocaleText; a: LocaleText }[] = [
   {
     q: {
-      en: "Where is the Master Roller UAE plant?",
+      en: "Where is Master Roller in the UAE?",
       ar: "أين يقع مصنع ماستر رولر في الإمارات؟",
     },
     a: {
@@ -13,11 +13,21 @@ export const faqs: { q: LocaleText; a: LocaleText }[] = [
   },
   {
     q: {
-      en: "What cylinders does the Umm Al Quwain plant engrave?",
+      en: "Who makes rotogravure cylinders in the UAE?",
+      ar: "من يصنع أسطوانات الروتوغرافور في الإمارات؟",
+    },
+    a: {
+      en: "Master Printing Plate Industry L.L.C. engraves them in Umm Al Quwain for flexible, pharmaceutical and tobacco packaging. The same address also runs laser gravure, anti-counterfeit cylinders and embossing rollers.",
+      ar: "ماستر برينتنغ بليت إندستري ذ.م.م تحفرها في أم القيوين للتغليف المرن والدوائي والتبغ. ويعمل المصنع أيضاً بحفر الليزر وأسطوانات مكافحة التقليد وأسطوانات النقش البارز.",
+    },
+  },
+  {
+    q: {
+      en: "What cylinders are engraved in Umm Al Quwain?",
       ar: "ما الأسطوانات التي يحفرها مصنع أم القيوين؟",
     },
     a: {
-      en: "Rotogravure cylinders for flexible packaging, pharmaceutical packaging and tobacco packaging. The same plant also runs laser gravure for fine detail, security patterns and embossing rollers.",
+      en: "Rotogravure cylinders for flexible packaging, pharmaceutical packaging and tobacco packaging. Laser gravure is also run for fine detail, security patterns and embossing rollers.",
       ar: "أسطوانات روتوغرافور للتغليف المرن والتغليف الدوائي وتغليف التبغ. ويعمل المصنع نفسه بحفر الليزر للتفاصيل الدقيقة والنقش الأمني وأسطوانات النقش البارز.",
     },
   },
@@ -47,7 +57,7 @@ export const faqs: { q: LocaleText; a: LocaleText }[] = [
       ar: "ما الفرق بين حفر الليزر والحفر الكهروميكانيكي؟",
     },
     a: {
-      en: "Electromechanical engraving cuts a fixed diamond-shaped V-cell. Laser gravure images a resist and etches a smooth U-cell, so the dot can be square, round, hexagonal or a custom security shape. The plant’s comparison puts ink use about 10 to 15 percent lower at the same print density.",
+      en: "Electromechanical engraving cuts a fixed diamond-shaped V-cell. Laser gravure images a resist and etches a smooth U-cell, so the dot can be square, round, hexagonal or a custom security shape. The published comparison puts ink use about 10 to 15 percent lower at the same print density.",
       ar: "الحفر الكهروميكانيكي يقطع خلية ماسية ثابتة على شكل V. حفر الليزر يصوّر طبقة مقاومة ثم يحفر خلية U ملساء، فيمكن أن تكون النقطة مربعة أو دائرية أو سداسية أو نقشاً أمنياً خاصاً. مقارنة المصنع تضع استهلاك الحبر أقل بنحو 10 إلى 15 بالمئة عند كثافة الطباعة نفسها.",
     },
   },

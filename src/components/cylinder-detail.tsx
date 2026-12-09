@@ -5,26 +5,26 @@ import Link from "next/link";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { EnquiryForm } from "@/components/enquiry-form";
 import { useI18n } from "@/lib/i18n";
-import { familyLabel, products, type Product } from "@/lib/products";
+import { familyLabel, type Product } from "@/lib/products";
 
-export function CylinderDetail({ product }: { product: Product }) {
+export function CylinderDetail({ product, catalog }: { product: Product; catalog: Product[] }) {
   const { lang } = useI18n();
   const ar = lang === "ar";
-  const related = products.filter((item) => item.family === product.family && item.slug !== product.slug).slice(0, 3);
+  const related = catalog.filter((item) => item.slug !== product.slug);
 
   return (
     <article className="mx-auto max-w-6xl px-5 py-8 sm:px-8 sm:py-14">
       <Breadcrumbs
         items={[
           { href: "/", en: "Home", ar: "الرئيسية" },
-          { href: "/cylinders", en: "Cylinders", ar: "الأسطوانات" },
+          { href: "/product", en: "Product", ar: "المنتج" },
           { en: product.title.en, ar: product.title.ar },
         ]}
       />
       <p className="mt-4 text-xs tracking-[0.14em] text-blue uppercase">{familyLabel[product.family][lang]}</p>
       <div className="mt-4 grid items-start gap-8 lg:grid-cols-2">
         <div>
-          <h1 className="font-display text-5xl sm:text-6xl">{product.title[lang]}</h1>
+          <h1 className="font-display text-5xl sm:text-6xl">{product.headline[lang]}</h1>
           <p className="mt-5 text-lg leading-8 text-muted">{product.summary[lang]}</p>
           <ul className="mt-6 space-y-3">
             {product.points[lang].map((point) => (
@@ -59,17 +59,17 @@ export function CylinderDetail({ product }: { product: Product }) {
         <p className="mt-2 mb-6 max-w-xl text-sm text-muted">
           {ar
             ? "اذكروا المطبعة وطول التكرار والموعد. نرد على واتساب المصنع."
-            : "Tell us the press, the repeat and the date you need it. The reply comes back on the plant WhatsApp."}
+            : "Tell us the press, the repeat and the date you need it. The reply comes back on WhatsApp."}
         </p>
-        <EnquiryForm preset={product.slug} />
+        <EnquiryForm preset={product.slug} catalog={catalog} page={`/product/${product.slug}`} />
       </section>
 
       {related.length > 0 && (
         <section className="mt-12">
-          <h2 className="text-sm tracking-[0.16em] text-muted uppercase">{ar ? "في العائلة نفسها" : "In the same family"}</h2>
-          <div className="mt-4 grid gap-3 sm:grid-cols-3">
+          <h2 className="text-sm tracking-[0.16em] text-muted uppercase">{ar ? "صفحات المنتجات الأخرى" : "Other product pages"}</h2>
+          <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {related.map((item) => (
-              <Link key={item.slug} href={`/cylinders/${item.slug}`} className="border border-line p-4 hover:border-ink">
+              <Link key={item.slug} href={`/product/${item.slug}`} className="border border-line p-4 hover:border-ink">
                 {item.title[lang]}
               </Link>
             ))}

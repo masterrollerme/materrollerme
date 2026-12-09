@@ -2,11 +2,13 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { company, markets } from "@/lib/company";
 import { faqs } from "@/lib/faq";
 import { useI18n } from "@/lib/i18n";
-import { products } from "@/lib/products";
+import type { Block } from "@/lib/blocks";
+import type { Product } from "@/lib/products";
+import { ShopFloor } from "@/components/shop-floor";
 
 const capabilities = [
   {
@@ -35,11 +37,22 @@ const capabilities = [
   },
 ];
 
-export function HomePage() {
+export function HomePage({ catalog, blocks }: { catalog: Product[]; blocks: Block[] }) {
+  const products = catalog;
   const { lang } = useI18n();
   const ar = lang === "ar";
   const [index, setIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
   const current = products[index];
+
+  useEffect(() => {
+    if (paused || products.length < 2) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timer = window.setInterval(() => {
+      setIndex((value) => (value + 1) % products.length);
+    }, 4500);
+    return () => window.clearInterval(timer);
+  }, [paused, products.length]);
   const count = String(products.length).padStart(2, "0");
   const num = String(index + 1).padStart(2, "0");
 
@@ -57,7 +70,7 @@ export function HomePage() {
         ["CNC base", "The cylinder is turned to tolerance grade IT6, roundness about 0.0025 mm, and roughness Ra 0.8–1.6 μm."],
         ["Copper plate", "1.7-metre tanks plate one cylinder at a time, so thickness is set for that cylinder."],
         ["Engrave", "HELL K5 Smart and HelioXtreme for electromechanical engraving, or laser when the cell has to be a U."],
-        ["Chrome and QC", "Before dispatch the plant checks dimensions, surface, engraving and proof colour."],
+        ["Chrome and QC", "Before dispatch, dimensions, surface, engraving and proof colour are checked."],
         ["Proof and dispatch", "Ink is dispensed from stored formulas, including Pantone targets, then the cylinder leaves Umm Al Quwain."],
       ];
 
@@ -75,21 +88,21 @@ export function HomePage() {
           />
           <div className="absolute inset-0 bg-gradient-to-t from-dark via-dark/35 to-dark/10" />
         </div>
-        <div className="relative flex min-h-svh flex-col justify-end px-5 pb-12 pt-40 sm:px-8 sm:pb-16 lg:pt-36 md:pb-20">
+        <div className="relative flex min-h-svh flex-col justify-end px-5 pb-16 pt-24 sm:px-8 sm:pb-16 sm:pt-28 lg:pt-32">
           <div className="max-w-[680px]">
             <p className="eyebrow !text-paper/75" data-load style={{ ["--d" as string]: "0.05s" }}>
-              {ar ? "مصنع أسطوانات · أم القيوين · منذ سبتمبر 2023" : "Cylinder plant · Umm Al Quwain · since September 2023"}
+              {ar ? "أم القيوين · منذ سبتمبر 2023" : "Umm Al Quwain · since September 2023"}
             </p>
-            <h1 className="font-display mt-4 text-[clamp(2.8rem,6vw,5.25rem)] text-white" data-load style={{ ["--d" as string]: "0.16s" }}>
-              {ar ? "أسطوانات روتوغرافور لتغليف الخليج." : "Rotogravure cylinders for packaging in the Gulf."}
+            <h1 className="font-display mt-4 text-[clamp(2rem,8vw,5.25rem)] text-white" data-load style={{ ["--d" as string]: "0.16s" }}>
+              {ar ? "أسطوانات روتوغرافور لتغليف الإمارات." : "Rotogravure cylinders for packaging in the UAE."}
             </h1>
             <p className="mt-6 max-w-[48ch] text-lg leading-relaxed text-white/85" data-load style={{ ["--d" as string]: "0.28s" }}>
               {ar
                 ? "ماستر برينتنغ بليت إندستري ذ.م.م تحفر أسطوانات التغليف المرن والدوائي والتبغ في أم القيوين. من ما قبل الطباعة حتى الحفر بآلات HELL والليزر والبروفة."
-                : "Master Printing Plate Industry L.L.C. engraves flexible, pharmaceutical and tobacco packaging cylinders in Umm Al Quwain. From prepress through HELL and laser engraving to the proof."}
+                : "Master Printing Plate Industry L.L.C. engraves flexible, pharmaceutical and tobacco packaging cylinders in Umm Al Quwain for printers in the UAE and the GCC. From prepress through HELL and laser engraving to the proof."}
             </p>
             <div className="mt-9 flex flex-wrap gap-3" data-load style={{ ["--d" as string]: "0.4s" }}>
-              <Link href="/cylinders" className="btn btn-ink bg-paper text-ink hover:bg-white">
+              <Link href="/product" className="btn btn-ink bg-paper text-ink hover:bg-white">
                 {ar ? "شاهدوا الأسطوانات" : "See the cylinders"}
                 <span aria-hidden>→</span>
               </Link>
@@ -122,13 +135,13 @@ export function HomePage() {
             {(ar
               ? [
                   ["2009", "تايلاند", "تبدأ ماستر رولر (تايلاند) من بانكوك. الصورة أدناه لمقر المجموعة."],
-                  ["ميانمار", "مصنع المجموعة", "ماستر رولر (ميانمار) على طريق المجموعة نفسه."],
+                  ["ميانمار", "ميانمار", "ماستر رولر (ميانمار) على طريق المجموعة نفسه."],
                   ["بنغلاديش", "صناعة الألواح", "ماستر بليت ميكينغ (بنغلاديش)."],
                   ["2023", "أم القيوين", "تأسست ماستر برينتنغ بليت إندستري ذ.م.م في سبتمبر 2023."],
                 ]
               : [
                   ["2009", "Thailand", "Master Roller (Thailand) starts in Bangkok. The photograph below is the group headquarters."],
-                  ["Myanmar", "Group plant", "Master Roller (Myanmar) on the same group route."],
+                  ["Myanmar", "Myanmar", "Master Roller (Myanmar) on the same group route."],
                   ["Bangladesh", "Plate making", "Master Plate Making (Bangladesh)."],
                   ["2023", "Umm Al Quwain", "Master Printing Plate Industry L.L.C. is established in September 2023."],
                 ]
@@ -159,7 +172,7 @@ export function HomePage() {
                 </p>
               </div>
             </Link>
-            <Link href="/plant" className="bg-paper">
+            <Link href="/about" className="bg-paper">
               <Image
                 src="/images/uae/factory.webp"
                 alt={ar ? "ماستر برينتنغ بليت إندستري في أم القيوين" : "Master Printing Plate Industry in Umm Al Quwain"}
@@ -173,7 +186,7 @@ export function HomePage() {
                 <p className="mt-2 text-sm leading-6 text-muted">
                   {ar
                     ? "تأسس المصنع في سبتمبر 2023. يحفر أسطوانات التغليف المرن والدوائي والتبغ."
-                    : "The plant was established in September 2023. It engraves flexible, pharmaceutical and tobacco packaging cylinders."}
+                    : "Established in September 2023. Flexible, pharmaceutical and tobacco packaging cylinders are engraved here."}
                 </p>
               </div>
             </Link>
@@ -188,11 +201,17 @@ export function HomePage() {
           <p className="mt-4 max-w-xl text-sm leading-6 text-muted">
             {ar
               ? "التغليف المرن والدوائي والتبغ هي أعمال المصنع. حفر الليزر يُضاف حين تحتاج العبوة تفاصيل أدق أو خلية مختلفة."
-              : "Flexible, pharmaceutical and tobacco packaging are the plant’s work. Laser gravure is added when the pack needs finer detail or a different cell."}
+              : "Flexible, pharmaceutical and tobacco packaging are engraved in Umm Al Quwain. Laser gravure is added when the pack needs finer detail or a different cell."}
           </p>
         </div>
 
-        <div className="mt-10 grid items-start gap-6 lg:grid-cols-12">
+        <div
+          className="mt-10 grid items-start gap-6 lg:grid-cols-12"
+          onMouseEnter={() => setPaused(true)}
+          onMouseLeave={() => setPaused(false)}
+          onFocus={() => setPaused(true)}
+          onBlur={() => setPaused(false)}
+        >
           <figure className="relative overflow-hidden bg-field lg:col-span-8">
             <Image
               key={current.slug}
@@ -221,9 +240,18 @@ export function HomePage() {
                 →
               </button>
             </div>
-            <Link href={`/cylinders/${current.slug}`} className="mt-6 inline-block text-sm text-blue">
+            <Link href={`/product/${current.slug}`} className="mt-6 inline-block text-sm text-blue">
               {ar ? `تفاصيل ${current.title.ar}` : `${current.title.en} details`} →
             </Link>
+            <ul className="mt-8 grid gap-2">
+              {products.map((product) => (
+                <li key={product.slug}>
+                  <Link href={`/product/${product.slug}`} className={`block text-sm ${product.slug === current.slug ? "text-ink" : "text-muted hover:text-ink"}`}>
+                    {product.title[lang]}
+                  </Link>
+                </li>
+              ))}
+            </ul>
             <div className="mt-6 flex flex-wrap gap-2">
               {products.map((product, dot) => (
                 <button
@@ -243,7 +271,7 @@ export function HomePage() {
       <section className="border-y border-line" data-reveal>
         <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8">
           <p className="eyebrow">{ar ? "القدرة" : "Capability"}</p>
-          <h2 className="font-display mt-3 max-w-xl">{ar ? "آلات المصنع، بالأرقام المنشورة." : "The plant’s machines, in the figures it publishes."}</h2>
+          <h2 className="font-display mt-3 max-w-xl">{ar ? "الآلات، بالأرقام المنشورة." : "Machines, in the figures published."}</h2>
           <ul className="mt-10 grid gap-px bg-line sm:grid-cols-2 lg:grid-cols-3">
             {capabilities.map((item) => {
               const [figure, title, body] = item[lang];
@@ -256,11 +284,13 @@ export function HomePage() {
               );
             })}
           </ul>
-          <Link href="/plant" className="mt-6 inline-block text-sm text-blue">
-            {ar ? "مواصفات المصنع" : "Plant specifications"} →
+          <Link href="/process" className="mt-6 inline-block text-sm text-blue">
+            {ar ? "طريقة العمل" : "Process"} →
           </Link>
         </div>
       </section>
+
+      <ShopFloor />
 
       <section className="mx-auto max-w-6xl px-5 py-20 sm:px-8" data-reveal>
         <p className="eyebrow">{ar ? "طريقة العمل" : "How a cylinder moves"}</p>
@@ -301,7 +331,7 @@ export function HomePage() {
             <p className="mt-5 leading-7 text-muted">
               {ar
                 ? "يخدم المصنع عملاء في الإمارات والخليج والشرق الأوسط وأفريقيا."
-                : "The plant serves customers in the UAE, the wider GCC, the Middle East and Africa."}
+                : "Customers are in the UAE, the wider GCC, the Middle East and Africa."}
             </p>
             <ul className="mt-6 flex flex-wrap gap-2">
               {markets.map((market) => (
@@ -318,6 +348,28 @@ export function HomePage() {
         </div>
       </section>
 
+      {blocks.length > 0 && (
+        <section className="border-t border-line" data-reveal>
+          <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
+            <p className="eyebrow">{ar ? "أقسام" : "Blocks"}</p>
+            <h2 className="font-display mt-3 max-w-3xl">{ar ? "أقسام من الموقع." : "Sections from the site."}</h2>
+            <ul className="mt-8 grid gap-4 sm:grid-cols-2">
+              {blocks.map((block) => (
+                <li key={block.id}>
+                  <Link href={block.href || "/blocks"} className="block border border-line bg-white">
+                    <Image src={block.image} alt={block.imageAlt[lang]} width={1600} height={1000} className="aspect-[16/9] w-full object-cover" />
+                    <div className="p-5">
+                      <h3 className="text-xl">{block.title[lang]}</h3>
+                      <p className="mt-2 text-sm leading-6 text-muted">{block.body[lang]}</p>
+                    </div>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
+
       <section className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20" data-reveal id="faq">
         <p className="eyebrow">{ar ? "أسئلة" : "Questions"}</p>
         <h2 className="font-display mt-3 max-w-2xl">{ar ? "قبل أن ترسلوا الملف." : "Before you send the artwork."}</h2>
@@ -332,17 +384,17 @@ export function HomePage() {
       </section>
 
       <section className="bg-dark text-paper" data-reveal>
-        <div className="mx-auto flex max-w-6xl flex-col items-start gap-6 px-5 py-20 sm:px-8 md:flex-row md:items-end md:justify-between">
+        <div className="mx-auto grid max-w-6xl items-center gap-8 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-[minmax(0,40rem)_auto] lg:gap-16">
           <div>
             <p className="eyebrow !text-yellow">{ar ? "ابدأ طلباً" : "Start a job"}</p>
-            <h2 className="font-display mt-3 max-w-xl">{ar ? "أخبرونا عن المطبعة." : "Tell us about the press."}</h2>
-            <p className="mt-4 max-w-md text-sm leading-6 text-paper/70">
+            <h2 className="font-display mt-3">{ar ? "أخبرونا عن المطبعة." : "Tell us about the press."}</h2>
+            <p className="mt-4 max-w-xl text-sm leading-6 text-paper/70">
               {ar
                 ? "النوع، طول التكرار، والموعد. الرد يأتي على واتساب المصنع أو بالبريد."
-                : "The cylinder, the repeat, and the date. The reply comes back on the plant WhatsApp or by email."}
+                : "The cylinder, the repeat, and the date. The reply comes back on WhatsApp or by email."}
             </p>
           </div>
-          <Link href="/contact" className="btn bg-paper text-ink">
+          <Link href="/contact" className="btn w-fit shrink-0 bg-paper text-ink">
             {ar ? "اطلب أسطوانة" : "Request a cylinder"}
             <span aria-hidden>→</span>
           </Link>

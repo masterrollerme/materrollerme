@@ -3,9 +3,9 @@ import { JsonLd } from "@/components/json-ld";
 import { breadcrumbLd, pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
-  title: "Gravure cylinder engraving process",
+  title: "Process",
   description:
-    "How a gravure cylinder is made in Umm Al Quwain: colour management, CNC turning, copper and chrome plating, HELL engraving, laser gravure and proofing.",
+    "How a gravure printing cylinder is made in the UAE: colour management, CNC turning, copper and chrome plating, HELL engraving, laser gravure and proofing in Umm Al Quwain.",
   path: "/process",
 });
 

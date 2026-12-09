@@ -3,9 +3,9 @@ import { JsonLd } from "@/components/json-ld";
 import { breadcrumbLd, pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
-  title: "About the Umm Al Quwain plant",
+  title: "Gravure cylinder manufacturer in Umm Al Quwain",
   description:
-    "Master Printing Plate Industry L.L.C. was established in Umm Al Quwain in September 2023, part of Master Roller Group, making gravure cylinders since 2009.",
+    "Master Printing Plate Industry L.L.C. is a gravure cylinder manufacturer in Umm Al Quwain, UAE, established September 2023. Part of Master Roller Group, making cylinders since 2009.",
   path: "/about",
 });
 

@@ -1,15 +1,19 @@
 import { ContactPage } from "@/components/contact-page";
 import { JsonLd } from "@/components/json-ld";
+import { catalog } from "@/lib/content";
 import { breadcrumbLd, pageMeta } from "@/lib/seo";
 
+export const instant = false;
+
 export const metadata = pageMeta({
-  title: "Contact the Umm Al Quwain plant",
+  title: "Request a gravure cylinder in the UAE",
   description:
-    "Request a rotogravure cylinder from Umm Al Quwain. Call +971 54 730 7258, email alexjoe.md@master-roller.com, or send the job on WhatsApp.",
+    "Request a rotogravure or laser gravure cylinder from Umm Al Quwain. Call +971 54 730 7258, email alexjoe.md@master-roller.com, or send the job on WhatsApp.",
   path: "/contact",
 });
 
-export default function Page() {
+export default async function Page() {
+  const products = await catalog();
   return (
     <>
       <JsonLd
@@ -18,7 +22,7 @@ export default function Page() {
           { name: "Contact", path: "/contact" },
         ])}
       />
-      <ContactPage />
+      <ContactPage catalog={products} />
     </>
   );
 }

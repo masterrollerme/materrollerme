@@ -9,6 +9,9 @@ export type Product = {
   height: number;
   imageNote: LocaleText;
   title: LocaleText;
+  headline: LocaleText;
+  seoTitle: string;
+  seoDescription: string;
   summary: LocaleText;
   points: { en: string[]; ar: string[] };
   uses: { en: string[]; ar: string[] };
@@ -32,13 +35,20 @@ export const products: Product[] = [
       ar: "آلة HELL K5 Smart تحفر أسطوانة نحاسية.",
     },
     title: { en: "Rotogravure cylinders", ar: "أسطوانات الروتوغرافور" },
+    headline: {
+      en: "Rotogravure cylinders for flexible packaging in the UAE.",
+      ar: "أسطوانات روتوغرافور للتغليف المرن في الإمارات.",
+    },
+    seoTitle: "Rotogravure cylinders for flexible packaging in the UAE",
+    seoDescription:
+      "Gravure printing cylinders for film, pouches and labels, engraved in Umm Al Quwain on HELL K5 machines, from copper plating through chrome and a proof.",
     summary: {
       en: "Gravure cylinders for flexible packaging, engraved in Umm Al Quwain from prepress and copper plating through HELL engraving, chrome and proof.",
       ar: "أسطوانات حفر للتغليف المرن، تُحفر في أم القيوين من ما قبل الطباعة وطلاء النحاس حتى حفر HELL والكروم والبروفة.",
     },
     points: {
       en: [
-        "Prepress, cylinder making, engraving and proofing in one plant",
+        "Prepress, cylinder making, engraving and proofing in Umm Al Quwain",
         "Two HELL K5 Smart XL and two K5 Smart electromechanical engravers",
         "HD Gravure, CellEye volume measurement and SprintEasy stylus compensation",
         "For converters across the UAE, the GCC, the Middle East and Africa",
@@ -66,6 +76,13 @@ export const products: Product[] = [
       ar: "رأس HELL Gravure Systems يُستخدم لتعويض الإبرة في الحفر الكهروميكانيكي.",
     },
     title: { en: "Pharmaceutical packaging cylinders", ar: "أسطوانات التغليف الدوائي" },
+    headline: {
+      en: "Pharmaceutical packaging gravure cylinders in the UAE.",
+      ar: "أسطوانات حفر للتغليف الدوائي في الإمارات.",
+    },
+    seoTitle: "Pharmaceutical gravure cylinders in the UAE",
+    seoDescription:
+      "Gravure cylinders for pharmaceutical packs and labels, engraved in Umm Al Quwain. HelioXtreme reaches 540 lines per centimetre for barcodes and microtext.",
     summary: {
       en: "Cylinders for pharmaceutical packs and labels, where barcodes, microtext and stable colour have to hold. HelioXtreme engraving reaches 540 lines per centimetre.",
       ar: "أسطوانات للعبوات والملصقات الدوائية، حيث يجب أن يثبت الباركود والنص الدقيق واللون. حفر HelioXtreme يصل إلى 540 خطاً في السنتيمتر.",
@@ -96,17 +113,24 @@ export const products: Product[] = [
     width: 2400,
     height: 925,
     imageNote: {
-      en: "Finished cylinders in the proofing area before they leave the plant.",
+      en: "Finished cylinders in the proofing area before they leave Umm Al Quwain.",
       ar: "أسطوانات جاهزة في منطقة البروفة قبل مغادرة المصنع.",
     },
     title: { en: "Tobacco packaging cylinders", ar: "أسطوانات تغليف التبغ" },
+    headline: {
+      en: "Tobacco packaging gravure cylinders in the UAE.",
+      ar: "أسطوانات حفر لتغليف التبغ في الإمارات.",
+    },
+    seoTitle: "Tobacco packaging gravure cylinders in the UAE",
+    seoDescription:
+      "Gravure cylinders for tobacco packaging, engraved in Umm Al Quwain, with electromechanical cells or laser gravure when the artwork needs a different cell.",
     summary: {
       en: "Cylinders for tobacco packaging that need sharp contours, dense solids and stable colour across a long run. Laser gravure is used when the artwork calls for it.",
       ar: "أسطوانات لتغليف التبغ تحتاج حوافاً حادة ومساحات مصمتة كثيفة ولوناً ثابتاً على الإنتاج الطويل. يُستخدم حفر الليزر حين يطلبه التصميم.",
     },
     points: {
       en: [
-        "One of the three packaging lines the Umm Al Quwain plant is built around",
+        "One of the three packaging lines the Umm Al Quwain work is built around",
         "Electromechanical engraving where repeatable cell volume is the priority",
         "Laser gravure for metallic ink, heavy solids and fine security detail",
         "Proof colour checked against the approved file before dispatch",
@@ -134,6 +158,13 @@ export const products: Product[] = [
       ar: "خلايا ماسية للحفر الكهروميكانيكي إلى جانب خلايا الليزر، ومنها حرف عند 100 و400 خط في السنتيمتر.",
     },
     title: { en: "Laser gravure cylinders", ar: "أسطوانات حفر الليزر" },
+    headline: {
+      en: "Laser gravure cylinders engraved in the UAE.",
+      ar: "أسطوانات حفر الليزر في الإمارات.",
+    },
+    seoTitle: "Laser gravure cylinders in the UAE",
+    seoDescription:
+      "Laser gravure cylinders from Umm Al Quwain. Smooth U-shaped cells, custom dots and fine lines. The published comparison: about 10–15% less ink at equal density.",
     summary: {
       en: "Laser-assisted etching that forms smooth U-shaped cells. Dot shape, screen and angle follow the ink, instead of a fixed diamond stylus.",
       ar: "حفر بمعاونة الليزر يكوّن خلايا U ملساء. شكل النقطة والتسطير والزاوية تتبع الحبر، لا إبرة ماسية ثابتة.",
@@ -143,7 +174,7 @@ export const products: Product[] = [
         "Non-contact laser imaging of a resist, then controlled etching",
         "Square, round, hexagonal or custom security dots",
         "Screens above 200 lines/cm, with 0.05 mm lines and microtext",
-        "The plant’s comparison: about 10–15% less ink at the same density, and a more stable opening on long runs",
+        "The published comparison: about 10–15% less ink at the same density, and a more stable opening on long runs",
       ],
       ar: [
         "تصوير ليزر غير ملامس لطبقة مقاومة، ثم حفر مضبوط",
@@ -158,7 +189,7 @@ export const products: Product[] = [
     },
   },
   {
-    slug: "security-cylinders",
+    slug: "anti-counterfeit-cylinders",
     family: "special",
     image: "/images/uae/security.webp",
     width: 480,
@@ -168,6 +199,13 @@ export const products: Product[] = [
       ar: "نقشة أمنية محفورة بالليزر.",
     },
     title: { en: "Anti-counterfeit cylinders", ar: "أسطوانات مكافحة التقليد" },
+    headline: {
+      en: "Anti-counterfeit gravure cylinders in the UAE.",
+      ar: "أسطوانات مكافحة التقليد في الإمارات.",
+    },
+    seoTitle: "Anti-counterfeit gravure cylinders in the UAE",
+    seoDescription:
+      "Security gravure cylinders for protected packaging, tickets and lottery work, engraved in Umm Al Quwain, with microtext and 0.05 mm lines.",
     summary: {
       en: "Cylinders for security artwork on protected packaging, tickets and lottery work: microtext, fine gradients and hidden patterns.",
       ar: "أسطوانات للرسوم الأمنية على التغليف المحمي والتذاكر واليانصيب: نص دقيق وتدرجات ناعمة ونقوش مخفية.",
@@ -177,7 +215,7 @@ export const products: Product[] = [
         "Custom security dots that a diamond stylus cannot cut",
         "0.05 mm lines and gradients without a serrated edge",
         "The file is reviewed before engraving and the proof before dispatch",
-        "Quoted from Umm Al Quwain for brand-protection work in the region",
+        "Quoted from Umm Al Quwain for protection work in the region",
       ],
       ar: [
         "نقاط أمنية خاصة لا تقطعها الإبرة الماسية",
@@ -202,6 +240,13 @@ export const products: Product[] = [
       ar: "أسطوانة مطلية بالنحاس على خط الطلاء.",
     },
     title: { en: "Embossing rollers", ar: "أسطوانات النقش البارز" },
+    headline: {
+      en: "Embossing rollers for packaging in the UAE.",
+      ar: "أسطوانات النقش البارز للتغليف في الإمارات.",
+    },
+    seoTitle: "Embossing rollers for packaging in the UAE",
+    seoDescription:
+      "Embossing rollers quoted in Umm Al Quwain with the laser line, for packs that need a physical texture alongside security printing or specialty finishing.",
     summary: {
       en: "Embossing rollers quoted with the laser line, for packs where a physical texture sits with securities, tickets or specialty finishing.",
       ar: "أسطوانات نقش بارز تُسعَّر مع خط الليزر، للعبوات التي يجتمع فيها ملمس مادي مع الأوراق المالية أو التذاكر أو التشطيب الخاص.",

@@ -2,30 +2,9 @@
 
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/breadcrumbs";
+import { ShopFloor } from "@/components/shop-floor";
 import { useI18n } from "@/lib/i18n";
-
-const steps = {
-  en: [
-    ["Artwork and colour", "Send the pack, the repeat and the press. ICC profiles and engraving curves are set with GMG and other instruments for the substrate, so the digital proof, the cylinder proof and the printed result stay in step."],
-    ["CNC base", "A high-end CNC lathe prepares the cylinder to tolerance grade IT6, roundness of about 0.0025 mm, and surface roughness Ra 0.8–1.6 μm."],
-    ["Copper plating", "Full-automatic 1.7-metre copper tanks plate one gravure cylinder at a time. Parameters are set for that cylinder, for a controlled deposit and an even thickness. Daetwyler CFM ECONO 1610 and CFM 1610 cover face lengths from 400 to 1,700 mm."],
-    ["Electromechanical engraving", "Two HELL K5 Smart XL and two K5 Smart engravers. One-button operation runs the engraving and the check. HD Gravure holds contours. CellEye measures cell volume, and SprintEasy compensates for stylus wear. HelioXtreme 32+ adds XtremeEngraving up to 540 lines/cm and depths up to 100 μm for logos, barcodes and microtext."],
-    ["Laser gravure", "A separate process. A laser images a resist without contact, then etching forms a smooth U-shaped cell. The dot can be square, round, hexagonal or a custom security shape. Screen, angle and depth follow the ink rather than a diamond stylus."],
-    ["Chrome", "Chrome protects the engraving for the run. The chrome tanks, like the copper tanks, treat one cylinder at a time."],
-    ["Quality control", "QC follows the job from prepress through engraving, plating and proofing. Before dispatch the plant checks cylinder dimensions, surface finish, engraving quality and proof colour against the approved specification."],
-    ["Ink, proof and dispatch", "An automatic dispenser meters base inks from stored formulas, including Pantone targets inside the ink gamut. The proof is the record the printer signs. The cylinder then leaves Umm Al Quwain."],
-  ],
-  ar: [
-    ["الملف واللون", "أرسلوا العبوة وطول التكرار والمطبعة. تُضبط ملفات ICC ومنحنيات الحفر بأجهزة GMG وغيرها حسب الخامة، ليتفق الدليل الرقمي وبروفة الأسطوانة والنتيجة المطبوعة."],
-    ["قاعدة CNC", "مخرطة مبرمجة عالية التجهيز تجهّز الأسطوانة بدرجة سماحية IT6، واستدارة نحو 0.0025 مم، وخشونة سطح Ra 0.8–1.6 ميكرومتر."],
-    ["طلاء النحاس", "أحواض نحاس آلية كاملة بطول 1.7 متر تطلي أسطوانة حفر واحدة في كل مرة. تُضبط المعاملات لتلك الأسطوانة لترسيب مضبوط وسمك متساوٍ. تغطي Daetwyler CFM ECONO 1610 وCFM 1610 طول وجه من 400 إلى 1700 مم."],
-    ["الحفر الكهروميكانيكي", "آلتان HELL K5 Smart XL وآلتان K5 Smart. التشغيل بزر واحد ينفّذ الحفر والفحص. HD Gravure يحفظ الحواف. CellEye يقيس حجم الخلية، وSprintEasy يعوّض تآكل الإبرة. يضيف HelioXtreme 32+ تقنية XtremeEngraving حتى 540 خطاً/سم وأعماقاً حتى 100 ميكرومتر للشعارات والباركود والنص الدقيق."],
-    ["حفر الليزر", "عملية منفصلة. يصوّر الليزر طبقة مقاومة دون تلامس، ثم يكوّن الحفر خلية U ملساء. يمكن أن تكون النقطة مربعة أو دائرية أو سداسية أو نقشاً أمنياً خاصاً. التسطير والزاوية والعمق تتبع الحبر لا إبرة ماسية."],
-    ["الكروم", "الكروم يحمي الحفر خلال الإنتاج. أحواض الكروم، مثل أحواض النحاس، تعالج أسطوانة واحدة في كل مرة."],
-    ["مراقبة الجودة", "تراقب الجودة الطلب من ما قبل الطباعة حتى الحفر والطلاء والبروفة. قبل الشحن يراجع المصنع أبعاد الأسطوانة وسطحها وجودة الحفر ولون البروفة مقابل المواصفة المعتمدة."],
-    ["الحبر والبروفة والتسليم", "موزع آلي يعاير الأحبار الأساسية من وصفات مخزنة، ومنها أهداف بانتون ضمن سلسلة الحبر المتاحة. البروفة هي السجل الذي يوقعه المطبعة. ثم تغادر الأسطوانة أم القيوين."],
-  ],
-};
+import { steps } from "@/lib/steps";
 
 const rows = {
   en: [
@@ -79,15 +58,27 @@ export function ProcessPage() {
       </h1>
       <p className="mt-5 max-w-2xl leading-7 text-muted">
         {ar
-          ? "هذه مراحل مصنع أم القيوين كما ينشرها: اللون، الخراطة، الطلاء، حفر HELL، حفر الليزر، الجودة، ثم البروفة."
-          : "These are the stages the Umm Al Quwain plant publishes: colour, turning, plating, HELL engraving, laser gravure, quality control, then the proof."}
+          ? "هذه مراحل مصنع أم القيوين كما ينشرها: اللون، الخراطة، الطلاء، حفر HELL، حفر الليزر، ثم الجودة قبل البروفة."
+          : "These are the published stages: colour, turning, plating, HELL engraving, laser gravure, then quality control before the proof."}
       </p>
+      <p className="mt-3 text-sm">
+        <Link href="/process/quality-control" className="text-blue">
+          {ar ? "مراقبة الجودة ضمن هذه المراحل" : "Quality control"}
+        </Link>
+      </p>
+      <div className="mt-12">
+        <ShopFloor variant="inline" />
+      </div>
       <ol className="mt-12">
-        {steps[lang].map(([title, body], index) => (
-          <li key={title} className="grid gap-3 border-t border-ink py-6 md:grid-cols-12">
+        {steps.map((step, index) => (
+          <li key={step.slug} className="grid gap-3 border-t border-ink py-6 md:grid-cols-12">
             <span className="font-display text-3xl text-blue md:col-span-2">0{index + 1}</span>
-            <h2 className="text-2xl md:col-span-3">{title}</h2>
-            <p className="leading-7 text-muted md:col-span-7">{body}</p>
+            <h2 className="text-2xl md:col-span-3">
+              <Link href={`/process/${step.slug}`} className="hover:text-blue">
+                {step.title[lang]}
+              </Link>
+            </h2>
+            <p className="leading-7 text-muted md:col-span-7">{step.body[lang]}</p>
           </li>
         ))}
       </ol>
@@ -130,10 +121,15 @@ export function ProcessPage() {
             </tbody>
           </table>
         </div>
+        <p className="mt-4 text-sm">
+          <Link href="/blog/laser-vs-electro" className="text-blue">
+            {ar ? "اقرأ مقال الليزر مقابل الحفر الكهربائي" : "Read the Laser vs electro article"} →
+          </Link>
+        </p>
         <p className="mt-3 text-xs leading-5 text-muted">
           {ar
             ? "أرقام توفير الحبر والمتانة من مقارنة المصنع المنشورة، عند كثافة طباعة واحدة وسمك كروم متقارب. حفر الليزر عملية أعلى تكلفة، وتُختار حين يغلب أثر الطباعة أو الحماية أو التوفير أو ثبات الإنتاج الطويل."
-            : "The ink and durability figures are the plant’s published comparison, at equal print density and a comparable chrome thickness. Laser gravure costs more to make, and it is chosen when print effect, protection, ink saving or long-run stability carry the job."}
+            : "The ink and durability figures are the published comparison, at equal print density and a comparable chrome thickness. Laser gravure costs more to make, and it is chosen when print effect, protection, ink saving or long-run stability carry the job."}
         </p>
       </section>
 
@@ -157,7 +153,7 @@ export function ProcessPage() {
             : [
                 ["0.05 mm", "Security lines, microtext and gradients without a serrated edge"],
                 ["200+ L/cm", "Higher screens, with angle and dot set for the job"],
-                ["30%+", "Higher print durability in the plant brief, at a comparable chrome thickness"],
+                ["30%+", "Higher print durability in the published brief, at a comparable chrome thickness"],
                 ["10–15%", "Less ink, and less drying energy, at the same density"],
               ]
           ).map(([figure, body]) => (

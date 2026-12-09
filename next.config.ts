@@ -11,13 +11,17 @@ const nextConfig: NextConfig = {
     return [
       {
         source: "/cylinders/flexible-packaging-rollers",
-        destination: "/cylinders/rotogravure-cylinders",
+        destination: "/product/rotogravure-cylinders",
         permanent: true,
       },
-      { source: "/cylinders/wooden-texture-rollers", destination: "/cylinders", permanent: true },
-      { source: "/cylinders/marble-grain-rollers", destination: "/cylinders", permanent: true },
-      { source: "/cylinders/heat-transfer-rollers", destination: "/cylinders", permanent: true },
-      { source: "/cylinders/ceramic-rollers", destination: "/cylinders", permanent: true },
+      { source: "/cylinders/security-cylinders", destination: "/product/anti-counterfeit-cylinders", permanent: true },
+      { source: "/cylinders/wooden-texture-rollers", destination: "/product", permanent: true },
+      { source: "/cylinders/marble-grain-rollers", destination: "/product", permanent: true },
+      { source: "/cylinders/heat-transfer-rollers", destination: "/product", permanent: true },
+      { source: "/cylinders/ceramic-rollers", destination: "/product", permanent: true },
+      { source: "/cylinders/:slug", destination: "/product/:slug", permanent: true },
+      { source: "/cylinders", destination: "/product", permanent: true },
+      { source: "/plant", destination: "/contact", permanent: true },
     ];
   },
   turbopack: {

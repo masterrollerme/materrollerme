@@ -20,7 +20,7 @@ export function AboutPage() {
       />
       <p className="eyebrow mt-6">{ar ? "المجموعة" : "The group"}</p>
       <h1 className="font-display mt-3 max-w-3xl">
-        {ar ? "صانع أسطوانات منذ 2009، ومصنع في أم القيوين منذ 2023." : "Cylinder makers since 2009, with a Umm Al Quwain plant since 2023."}
+        {ar ? "صانع أسطوانات منذ 2009، وفي أم القيوين منذ 2023." : "Cylinder makers since 2009, and in Umm Al Quwain since 2023."}
       </h1>
       <div className="mt-8 grid gap-10 lg:grid-cols-12">
         <div className="space-y-5 text-lg leading-8 text-muted lg:col-span-7">
@@ -37,7 +37,7 @@ export function AboutPage() {
           <p>
             {ar
               ? "يخدم المصنع أكثر من 60 عميلاً في الإمارات والخليج والشرق الأوسط وأفريقيا، مع تسليم يمكن الاعتماد عليه ودعم فني يستجيب."
-              : "The plant serves more than 60 customers across the UAE, the wider GCC, the Middle East and Africa, with consistent quality, reliable delivery and responsive technical support."}
+              : "More than 60 customers are across the UAE, the wider GCC, the Middle East and Africa, with consistent quality, reliable delivery and responsive technical support."}
           </p>
         </div>
         <aside className="bg-field p-6 text-ink lg:col-span-5">
@@ -74,18 +74,18 @@ export function AboutPage() {
           },
         ].map((item) => (
           <div key={item.title}>
-            <h2 className="font-display text-3xl">{item.title}</h2>
+            <h2 className="about-card-title">{item.title}</h2>
             <p className="mt-3 text-sm leading-6 text-muted">{item.body}</p>
           </div>
         ))}
       </section>
 
       <section className="mt-16 border-t border-line pt-10">
-        <h2 className="font-display">{ar ? "الأسواق والعلامات" : "Markets and brands"}</h2>
+        <h2 className="font-display">{ar ? "الأسواق" : "Markets"}</h2>
         <p className="mt-4 max-w-2xl text-sm leading-7 text-muted">
           {ar
-            ? "العلامات أدناه من عرض المصنع للعبوات التي حُفرت أسطواناتها. الدبابيس على خريطة الأسواق لا تعني عناوين العملاء."
-            : "The marks below are from the plant’s own presentation of packaging it has engraved cylinders for. Pins on the market map are not customer addresses."}
+            ? "الأسماء أدناه من عبوات حُفرت أسطواناتها في أم القيوين. الدبابيس على خريطة الأسواق لا تعني عناوين العملاء."
+            : "The marks below are from packaging engraved in Umm Al Quwain. Pins on the market map are not customer addresses."}
         </p>
         <ul className="mt-6 flex flex-wrap gap-2">
           {markets.map((market) => (
@@ -100,7 +100,7 @@ export function AboutPage() {
             alt={
               ar
                 ? "علامات تغليف حُفرت أسطواناتها لدى ماستر برينتنغ بليت إندستري، ومنها المراعي ونادى وبروكتر وغامبل وكارفور وكلوروكس وأمريكانا وفالكون باك ويونيكاي"
-                : "Packaging brands Master Printing Plate Industry has engraved cylinders for, including Almarai, Nada, P&G, Carrefour, Clorox, Americana, Falcon Pack and Unikai"
+                : "Packaging engraved in Umm Al Quwain, including Almarai, Nada, P&G, Carrefour, Clorox, Americana, Falcon Pack and Unikai"
             }
             width={2400}
             height={1200}
@@ -115,11 +115,11 @@ export function AboutPage() {
       </section>
 
       <div className="mt-12 flex flex-wrap gap-3">
-        <Link href="/plant" className="btn btn-ink">
-          {ar ? "موقع المصنع" : "The Umm Al Quwain plant"}
+        <Link href="/contact" className="btn btn-ink">
+          {ar ? "العنوان" : "Address"}
         </Link>
-        <Link href="/cylinders" className="btn btn-line">
-          {ar ? "الأسطوانات" : "Cylinders"}
+        <Link href="/product" className="btn btn-line">
+          {ar ? "المنتج" : "Product"}
         </Link>
         <a href={`mailto:${company.email}`} className="btn btn-line">
           {company.email}

@@ -3,8 +3,11 @@ import { notFound } from "next/navigation";
 import { CylinderDetail } from "@/components/cylinder-detail";
 import { JsonLd } from "@/components/json-ld";
 import { siteUrl } from "@/lib/company";
-import { getProduct, products } from "@/lib/products";
+import { catalog, catalogProduct } from "@/lib/content";
+import { products } from "@/lib/products";
 import { breadcrumbLd, pageMeta } from "@/lib/seo";
+
+export const instant = false;
 
 export function generateStaticParams() {
   return products.map((product) => ({ slug: product.slug }));
@@ -16,31 +19,32 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const product = getProduct(slug);
-  if (!product) return { title: "Cylinder", robots: { index: false, follow: false } };
+  const product = await catalogProduct(slug);
+  if (!product) return { title: "Product", robots: { index: false, follow: false } };
   return pageMeta({
     title: product.title.en,
-    description: product.summary.en,
-    path: `/cylinders/${product.slug}`,
+    description: product.seoDescription,
+    path: `/product/${product.slug}`,
     image: product.image,
   });
 }
 
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const product = getProduct(slug);
+  const product = await catalogProduct(slug);
   if (!product) notFound();
+  const items = await catalog();
 
   const productLd = {
     "@context": "https://schema.org",
     "@type": "Product",
     name: product.title.en,
-    description: product.summary.en,
+    description: product.seoDescription,
     image: `${siteUrl}${product.image}`,
-    brand: { "@type": "Brand", name: "Master Roller" },
     manufacturer: { "@id": `${siteUrl}/#organization` },
-    category: product.title.en,
-    url: `${siteUrl}/cylinders/${product.slug}`,
+    category: product.slug === "embossing-rollers" ? "Embossing rollers" : "Gravure printing cylinders",
+    countryOfOrigin: "AE",
+    url: `${siteUrl}/product/${product.slug}`,
   };
 
   return (
@@ -48,12 +52,12 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
       <JsonLd
         data={breadcrumbLd([
           { name: "Home", path: "/" },
-          { name: "Cylinders", path: "/cylinders" },
-          { name: product.title.en, path: `/cylinders/${product.slug}` },
+          { name: "Product", path: "/product" },
+          { name: product.title.en, path: `/product/${product.slug}` },
         ])}
       />
       <JsonLd data={productLd} />
-      <CylinderDetail product={product} />
+      <CylinderDetail product={product} catalog={items} />
     </>
   );
 }

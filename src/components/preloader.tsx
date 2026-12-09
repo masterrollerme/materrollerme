@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Mark } from "@/components/mark";
+import { Logo } from "@/components/logo";
 import { useI18n } from "@/lib/i18n";
 
 export function Preloader() {
@@ -29,10 +29,7 @@ export function Preloader() {
   return (
     <div className={`preloader ${phase === "out" ? "is-out" : ""}`} aria-hidden={phase === "out"}>
       <div className="flex flex-col items-center">
-        <span className="preloader__icon">
-          <Mark className="h-auto w-full" />
-        </span>
-        <p className="preloader__word font-display text-ink">Master Roller</p>
+        <Logo className="preloader__icon" />
         <p className="preloader__sub">{lang === "ar" ? "أم القيوين" : "Umm Al Quwain"}</p>
         <div className="preloader__bar" />
       </div>

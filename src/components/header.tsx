@@ -3,24 +3,28 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Mark } from "@/components/mark";
+import { Logo } from "@/components/logo";
 import { useI18n, type Lang } from "@/lib/i18n";
 
 const links = {
   en: [
     { href: "/", label: "Home" },
     { href: "/about", label: "About" },
-    { href: "/cylinders", label: "Cylinders" },
+    { href: "/product", label: "Product" },
     { href: "/process", label: "Process" },
-    { href: "/plant", label: "Plant" },
+    { href: "/brands", label: "Brands" },
+    { href: "/gallery", label: "Gallery" },
+    { href: "/blog", label: "Blog" },
     { href: "/contact", label: "Contact" },
   ],
   ar: [
     { href: "/", label: "الرئيسية" },
     { href: "/about", label: "عن الشركة" },
-    { href: "/cylinders", label: "الأسطوانات" },
+    { href: "/product", label: "المنتج" },
     { href: "/process", label: "طريقة العمل" },
-    { href: "/plant", label: "المصنع" },
+    { href: "/brands", label: "العلامات" },
+    { href: "/gallery", label: "المعرض" },
+    { href: "/blog", label: "المدونة" },
     { href: "/contact", label: "تواصل" },
   ],
 };
@@ -28,68 +32,130 @@ const links = {
 export function Header() {
   const { lang, setLang } = useI18n();
   const pathname = usePathname();
-  const [scrolled, setScrolled] = useState(false);
   const items = links[lang];
-  const onHero = pathname === "/" && !scrolled;
+  const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    setOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [open]);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
 
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
-        onHero ? "text-paper" : "border-b border-line bg-paper/95 text-ink backdrop-blur-md"
-      }`}
-    >
-      <div className="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-3 sm:px-8 lg:flex-row lg:items-center lg:gap-6">
-        <div className="flex items-center justify-between gap-3">
-          <Link href="/" className="flex min-w-0 items-center gap-2.5">
-            <Mark className="h-9 w-9 shrink-0" />
-            <span className="min-w-0 leading-none">
-              <span className="font-display block text-[1.35rem] sm:text-[1.7rem]">Master Roller</span>
-              <span className={`block text-[0.58rem] tracking-[0.18em] uppercase ${onHero ? "text-paper/70" : "text-muted"}`}>
-                {lang === "ar" ? "أم القيوين" : "Umm Al Quwain"}
-              </span>
-            </span>
-          </Link>
-          <div className="lg:hidden">
-            <LangSwitch lang={lang} setLang={setLang} light={onHero} />
-          </div>
-        </div>
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-line bg-white text-ink">
+      <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-3 sm:px-8">
+        <Link href="/" className="shrink-0" aria-label="Master Roller home">
+          <Logo tone="ink" className="h-8 w-auto sm:h-10" />
+        </Link>
 
-        <nav className="flex flex-wrap items-center gap-x-4 gap-y-1 text-start text-[0.72rem] tracking-[0.08em] uppercase sm:text-[0.78rem] lg:flex-1 lg:justify-center lg:gap-x-5 lg:text-[0.82rem] lg:tracking-[0.12em]" aria-label="Primary">
-          {items.map((item) => {
-            const active = item.href === "/" ? pathname === "/" : pathname === item.href || pathname.startsWith(`${item.href}/`);
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                aria-current={active ? "page" : undefined}
-                className={`border-b py-1.5 transition-colors ${
-                  active ? "border-current" : "border-transparent opacity-80 hover:opacity-100"
-                }`}
-              >
-                {item.label}
-              </Link>
-            );
-          })}
+        <nav
+          className="hidden min-w-0 flex-1 items-center justify-center gap-x-3 text-[0.72rem] tracking-[0.08em] uppercase lg:flex xl:gap-x-4 xl:text-[0.78rem]"
+          aria-label="Primary"
+        >
+          {items.map((item) => (
+            <NavLink key={item.href} href={item.href} pathname={pathname}>
+              {item.label}
+            </NavLink>
+          ))}
         </nav>
 
-        <div className="hidden lg:block">
-          <LangSwitch lang={lang} setLang={setLang} light={onHero} />
+        <div className="ms-auto hidden items-center gap-4 lg:flex">
+          <Enquire lang={lang} />
+          <LangSwitch lang={lang} setLang={setLang} />
+        </div>
+
+        <div className="ms-auto flex items-center gap-1 lg:hidden">
+          <LangSwitch lang={lang} setLang={setLang} />
+          <button
+            type="button"
+            className="grid h-11 w-11 place-items-center"
+            aria-label={open ? (lang === "ar" ? "إغلاق القائمة" : "Close menu") : lang === "ar" ? "فتح القائمة" : "Open menu"}
+            aria-expanded={open}
+            aria-controls="site-menu"
+            onClick={() => setOpen((value) => !value)}
+          >
+            <span className="grid w-5 gap-1.5" aria-hidden>
+              <span className={`h-px bg-ink transition ${open ? "translate-y-[3.5px] rotate-45" : ""}`} />
+              <span className={`h-px bg-ink transition ${open ? "opacity-0" : ""}`} />
+              <span className={`h-px bg-ink transition ${open ? "-translate-y-[3.5px] -rotate-45" : ""}`} />
+            </span>
+          </button>
         </div>
       </div>
+
+      {open && (
+        <div id="site-menu" className="fixed inset-0 top-[3.75rem] z-40 overflow-y-auto bg-white lg:hidden">
+          <nav className="mx-auto flex max-w-6xl flex-col px-5 py-2" aria-label="Primary">
+            {items.map((item) => (
+              <NavLink key={item.href} href={item.href} pathname={pathname} menu>
+                {item.label}
+              </NavLink>
+            ))}
+            <div className="py-5">
+              <Enquire lang={lang} />
+            </div>
+          </nav>
+        </div>
+      )}
     </header>
   );
 }
 
-function LangSwitch({ lang, setLang, light }: { lang: Lang; setLang: (lang: Lang) => void; light: boolean }) {
+function NavLink({
+  href,
+  pathname,
+  menu = false,
+  children,
+}: {
+  href: string;
+  pathname: string;
+  menu?: boolean;
+  children: React.ReactNode;
+}) {
+  const active = href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
   return (
-    <div className={`flex shrink-0 text-[0.68rem] tracking-[0.14em] ${light ? "text-paper" : "text-ink"}`} role="group" aria-label="Language">
+    <Link
+      href={href}
+      aria-current={active ? "page" : undefined}
+      className={
+        menu
+          ? `border-b border-line py-3.5 text-base tracking-[0.08em] uppercase ${active ? "text-ink" : "text-muted"}`
+          : `border-b py-1.5 ${active ? "border-current" : "border-transparent opacity-80 hover:opacity-100"}`
+      }
+    >
+      {children}
+    </Link>
+  );
+}
+
+function Enquire({ lang }: { lang: Lang }) {
+  return (
+    <Link
+      href="/contact"
+      className="inline-block border border-ink/80 px-3 py-2 text-[0.68rem] tracking-[0.14em] text-ink uppercase transition-colors hover:bg-ink hover:text-white"
+    >
+      {lang === "ar" ? "استفسار" : "Enquire"}
+    </Link>
+  );
+}
+
+function LangSwitch({ lang, setLang }: { lang: Lang; setLang: (lang: Lang) => void }) {
+  return (
+    <div className="flex shrink-0 text-[0.68rem] tracking-[0.14em] text-ink" role="group" aria-label="Language">
       {(["en", "ar"] as const).map((code) => (
         <button
           key={code}

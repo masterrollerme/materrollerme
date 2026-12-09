@@ -4,8 +4,9 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 import { EnquiryForm } from "@/components/enquiry-form";
 import { company } from "@/lib/company";
 import { useI18n } from "@/lib/i18n";
+import type { Product } from "@/lib/products";
 
-export function ContactPage() {
+export function ContactPage({ catalog }: { catalog: Product[] }) {
   const { lang } = useI18n();
   const ar = lang === "ar";
 
@@ -20,12 +21,12 @@ export function ContactPage() {
         />
         <p className="eyebrow mt-6">{ar ? "تواصل" : "Contact"}</p>
         <h1 className="font-display mt-3">
-          {ar ? "كلموا المصنع مباشرة." : "Talk to the plant directly."}
+          {ar ? "تواصلوا مباشرة." : "Talk to us directly."}
         </h1>
         <p className="mt-5 leading-7 text-muted">
           {ar
-            ? "واتساب أو اتصال أو بريد. اذكروا نوع الأسطوانة والمطبعة وطول التكرار. النموذج يفتح محادثة على رقم أم القيوين ولا يحفظ البيانات هنا."
-            : "WhatsApp, a phone call, or email. Name the cylinder, the press and the repeat. The form opens a chat on the Umm Al Quwain number and stores nothing here."}
+            ? "واتساب أو اتصال أو بريد. اذكروا نوع الأسطوانة والمطبعة وطول التكرار. النموذج يرسل الطلب إلى بريد الشركة."
+            : "WhatsApp, a phone call, or email. Name the cylinder, the press and the repeat. The form sends the enquiry to the company email."}
         </p>
         <div className="mt-8 space-y-4 border-t border-line pt-6">
           <a className="block text-2xl" href={`tel:${company.phone}`} dir="ltr">
@@ -60,7 +61,7 @@ export function ContactPage() {
       <div className="border border-line bg-white p-5 sm:p-8 lg:col-span-7">
         <h2 className="font-display text-3xl">{ar ? "طلب أسطوانة" : "Cylinder enquiry"}</h2>
         <div className="mt-6">
-          <EnquiryForm />
+          <EnquiryForm catalog={catalog} />
         </div>
       </div>
     </article>

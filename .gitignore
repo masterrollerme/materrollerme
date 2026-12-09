@@ -33,6 +33,12 @@ yarn-error.log*
 # env files (can opt-in for committing if needed)
 .env*
 
+# visitor analytics log
+/content/analytics.jsonl
+
+# contact form enquiries (personal data)
+/content/inquiries.json
+
 # vercel
 .vercel
 

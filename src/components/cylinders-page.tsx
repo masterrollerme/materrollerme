@@ -5,11 +5,12 @@ import Link from "next/link";
 import { useState } from "react";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { useI18n } from "@/lib/i18n";
-import { familyLabel, products, type Family } from "@/lib/products";
+import { familyLabel, type Family, type Product } from "@/lib/products";
 
 const filters: Array<Family | "all"> = ["all", "packaging", "laser", "special"];
 
-export function CylindersPage() {
+export function CylindersPage({ catalog }: { catalog: Product[] }) {
+  const products = catalog;
   const { lang } = useI18n();
   const ar = lang === "ar";
   const [family, setFamily] = useState<Family | "all">("all");
@@ -25,17 +26,17 @@ export function CylindersPage() {
       <Breadcrumbs
         items={[
           { href: "/", en: "Home", ar: "الرئيسية" },
-          { en: "Cylinders", ar: "الأسطوانات" },
+          { href: "/product", en: "Product", ar: "المنتج" },
         ]}
       />
       <p className="eyebrow mt-6">{ar ? "التشكيلة" : "Range"}</p>
       <h1 className="font-display mt-3 max-w-3xl">
-        {ar ? "أسطوانات تغليف، وحفر ليزر، وأعمال خاصة." : "Packaging cylinders, laser gravure, and special work."}
+        {ar ? "أسطوانات حفر تُصنع في الإمارات." : "Gravure cylinders made in the UAE."}
       </h1>
       <p className="mt-5 max-w-2xl leading-7 text-muted">
         {ar
-          ? "تُحفر أسطوانات التغليف المرن والدوائي والتبغ في أم القيوين. حفر الليزر يُستخدم للنص الدقيق والنقش الأمني والنقش البارز حين يطلبه العمل."
-          : "Flexible, pharmaceutical and tobacco packaging cylinders are engraved in Umm Al Quwain. Laser gravure is used for microtext, security patterns and embossing when the job needs it."}
+          ? "لكل منتج صفحته. تُحفر أسطوانات التغليف المرن والدوائي والتبغ في أم القيوين، مع حفر الليزر وأسطوانات مكافحة التقليد والنقش البارز حين يطلبه العمل."
+          : "Each product has its own page. Flexible, pharmaceutical and tobacco packaging cylinders are engraved in Umm Al Quwain, with laser gravure, anti-counterfeit cylinders and embossing rollers when the job needs them."}
       </p>
 
       <div className="mt-8 flex flex-wrap gap-2" role="group" aria-label={ar ? "تصفية" : "Filter"}>
@@ -54,7 +55,7 @@ export function CylindersPage() {
 
       <div className="mt-8 grid gap-5 sm:grid-cols-2">
         {visible.map((product) => (
-          <Link key={product.slug} href={`/cylinders/${product.slug}`} className="group border border-line bg-white">
+          <Link key={product.slug} href={`/product/${product.slug}`} className="group border border-line bg-white">
             <Image
               src={product.image}
               alt={product.imageNote[lang]}
