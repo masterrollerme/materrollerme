@@ -10,11 +10,13 @@ export const instant = false;
 
 export async function generateStaticParams() {
   const posts = await publishedPosts();
+  if (posts.length === 0) return [{ slug: "__placeholder__" }];
   return posts.map((post) => ({ slug: post.slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
+  if (slug === "__placeholder__") return { title: "Blog", robots: { index: false, follow: false } };
   const post = await publishedPost(slug);
   if (!post) return { title: "Blog", robots: { index: false, follow: false } };
   return pageMeta({
@@ -27,6 +29,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
+  if (slug === "__placeholder__") notFound();
   const post = await publishedPost(slug);
   if (!post) notFound();
 
