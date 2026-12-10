@@ -43,6 +43,11 @@ export function HomePage({ catalog, blocks }: { catalog: Product[]; blocks: Bloc
   const ar = lang === "ar";
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
+  const [motion, setMotion] = useState(true);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) setMotion(false);
+  }, []);
   const current = products[index];
 
   useEffect(() => {
@@ -78,14 +83,28 @@ export function HomePage({ catalog, blocks }: { catalog: Product[]; blocks: Bloc
     <>
       <section className="hero-bleed relative min-h-svh bg-dark text-paper">
         <div className="absolute inset-0 overflow-hidden" data-load-open style={{ ["--d" as string]: "0.15s" }}>
-          <Image
-            src="/images/uae/hero.webp"
-            alt={ar ? "أسطوانات نحاسية بجانب خط طلاء Daetwyler" : "Copper gravure cylinders beside a Daetwyler plating line"}
-            fill
-            priority
-            className="breathe object-cover"
-            sizes="100vw"
-          />
+          {motion ? (
+            <video
+              className="absolute inset-0 h-full w-full object-cover"
+              autoPlay
+              muted
+              loop
+              playsInline
+              poster="/images/uae/hero.webp"
+              aria-label={ar ? "أسطوانات نحاسية بجانب خط طلاء Daetwyler" : "Copper gravure cylinders beside a Daetwyler plating line"}
+            >
+              <source src="/videos/hero.mp4" type="video/mp4" />
+            </video>
+          ) : (
+            <Image
+              src="/images/uae/hero.webp"
+              alt={ar ? "أسطوانات نحاسية بجانب خط طلاء Daetwyler" : "Copper gravure cylinders beside a Daetwyler plating line"}
+              fill
+              priority
+              className="object-cover"
+              sizes="100vw"
+            />
+          )}
           <div className="absolute inset-0 bg-gradient-to-t from-dark via-dark/35 to-dark/10" />
         </div>
         <div className="relative flex min-h-svh flex-col justify-end px-5 pb-16 pt-24 sm:px-8 sm:pb-16 sm:pt-28 lg:pt-32">

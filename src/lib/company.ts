@@ -22,11 +22,11 @@ export const company = {
     "Umm Al Quwain, United Arab Emirates",
   ],
   plusCode: "HP36+G73",
-  lat: 25.55396,
-  lng: 55.710635,
-  mapLink: "https://www.google.com/maps/search/?api=1&query=25.55396,55.710635",
+  lat: 25.5539603,
+  lng: 55.7106352,
+  mapLink: "https://maps.app.goo.gl/eLTDrcwusUxEfEK67",
   mapEmbed:
-    "https://maps.google.com/maps?q=25.55396,55.710635&z=15&hl=en&output=embed",
+    "https://maps.google.com/maps?q=Master+Printing+Plate+Industry+L.L.C,+Umm+Al+Quwain&z=16&hl=en&output=embed",
 };
 
 export function whatsappHref(message: string) {

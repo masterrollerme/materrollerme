@@ -58,17 +58,57 @@ const photos = [
   },
 ];
 
+const storePhotos = [
+  {
+    src: "/images/uae/shop-chrome-bay.jpg",
+    width: 576,
+    height: 1024,
+    en: {
+      step: "04",
+      title: "Chrome cylinders",
+      body: "Polished chrome cylinders standing in the shop after plating.",
+      alt: "Rows of polished chrome gravure cylinders standing in the Umm Al Quwain shop",
+    },
+    ar: {
+      step: "04",
+      title: "أسطوانات الكروم",
+      body: "أسطوانات كروم مصقولة واقفة في المصنع بعد الطلاء.",
+      alt: "صفوف من أسطوانات الحفر المطلية بالكروم والمصقولة، واقفة في مصنع أم القيوين",
+    },
+  },
+  {
+    src: "/images/uae/shop-packed.jpg",
+    width: 576,
+    height: 1024,
+    en: {
+      step: "05",
+      title: "Packed for dispatch",
+      body: "Finished cylinders in the store, each in a tube banded for Master Printing Plate Industry.",
+      alt: "Finished gravure cylinders packed in cardboard tubes with green Master Printing Plate Industry bands",
+    },
+    ar: {
+      step: "05",
+      title: "معبأة للتسليم",
+      body: "أسطوانات جاهزة في المستودع، كل واحدة في أنبوب بحزام ماستر برينتنغ بليت إندستري.",
+      alt: "أسطوانات حفر جاهزة معبأة في أنابيب كرتون بأشرطة خضراء لماستر برينتنغ بليت إندستري",
+    },
+  },
+];
+
 export function ShopFloor({
   variant = "band",
+  includeStore = false,
 }: {
   variant?: "band" | "inline";
+  includeStore?: boolean;
 }) {
   const { lang } = useI18n();
   const ar = lang === "ar";
+  const shown = includeStore ? [...photos, ...storePhotos] : photos;
 
   const grid = (
     <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
-      {photos.map((photo) => {
+      {shown.map((photo) => {
         const copy = photo[lang];
         return (
           <li key={photo.src}>

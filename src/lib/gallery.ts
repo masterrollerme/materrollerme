@@ -140,6 +140,26 @@ export const gallery: GalleryPhoto[] = [
     caption: { en: "Chrome finish", ar: "تشطيب الكروم" },
   },
   {
+    src: "/images/uae/shop-chrome-bay.jpg",
+    width: 576,
+    height: 1024,
+    alt: {
+      en: "Rows of polished chrome gravure cylinders standing in the Umm Al Quwain shop",
+      ar: "صفوف من أسطوانات الحفر المطلية بالكروم والمصقولة، واقفة في مصنع أم القيوين",
+    },
+    caption: { en: "Chrome cylinders", ar: "أسطوانات الكروم" },
+  },
+  {
+    src: "/images/uae/shop-packed.jpg",
+    width: 576,
+    height: 1024,
+    alt: {
+      en: "Finished gravure cylinders packed in cardboard tubes with green Master Printing Plate Industry bands",
+      ar: "أسطوانات حفر جاهزة معبأة في أنابيب كرتون بأشرطة خضراء لماستر برينتنغ بليت إندستري",
+    },
+    caption: { en: "Packed for dispatch", ar: "معبأة للتسليم" },
+  },
+  {
     src: "/images/uae/logo.webp",
     width: 160,
     height: 160,

@@ -64,6 +64,13 @@ export function ContactPage({ catalog }: { catalog: Product[] }) {
           <EnquiryForm catalog={catalog} />
         </div>
       </div>
+      <iframe
+        title={ar ? "موقع ماستر برينتنغ بليت إندستري على الخريطة" : "Master Printing Plate Industry on the map"}
+        src={company.mapEmbed}
+        className="aspect-[16/10] w-full border border-line lg:col-span-12"
+        loading="lazy"
+        referrerPolicy="no-referrer-when-downgrade"
+      />
     </article>
   );
 }

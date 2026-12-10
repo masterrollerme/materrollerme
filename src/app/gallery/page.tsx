@@ -2,6 +2,8 @@ import { GalleryPage } from "@/components/gallery-page";
 import { JsonLd } from "@/components/json-ld";
 import { breadcrumbLd, pageMeta } from "@/lib/seo";
 
+export const instant = false;
+
 export const metadata = pageMeta({
   title: "Gallery",
   description:

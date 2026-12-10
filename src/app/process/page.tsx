@@ -2,6 +2,8 @@ import { ProcessPage } from "@/components/process-page";
 import { JsonLd } from "@/components/json-ld";
 import { breadcrumbLd, pageMeta } from "@/lib/seo";
 
+export const instant = false;
+
 export const metadata = pageMeta({
   title: "Process",
   description:

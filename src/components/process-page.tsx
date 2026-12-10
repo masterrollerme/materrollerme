@@ -67,7 +67,7 @@ export function ProcessPage() {
         </Link>
       </p>
       <div className="mt-12">
-        <ShopFloor variant="inline" />
+        <ShopFloor variant="inline" includeStore />
       </div>
       <ol className="mt-12">
         {steps.map((step, index) => (
