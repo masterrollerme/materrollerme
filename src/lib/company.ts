@@ -1,5 +1,5 @@
-/** Set NEXT_PUBLIC_SITE_URL to the live domain before launch so canonicals, Open Graph and the sitemap use it. */
-export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3456").replace(/\/$/, "");
+/** Override with NEXT_PUBLIC_SITE_URL when a preview host should replace the live domain. */
+export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.masterrollerme.com").replace(/\/$/, "");
 
 export const company = {
   brand: "Master Roller",
