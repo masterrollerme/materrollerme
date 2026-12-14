@@ -93,7 +93,8 @@ export function HomePage({ catalog, blocks }: { catalog: Product[]; blocks: Bloc
               poster="/images/uae/hero.webp"
               aria-label={ar ? "أسطوانات نحاسية بجانب خط طلاء Daetwyler" : "Copper gravure cylinders beside a Daetwyler plating line"}
             >
-              <source src="/videos/hero.mp4" type="video/mp4" />
+              <source src="/videos/hero-mobile.webm" type="video/webm" media="(max-width: 767px)" />
+              <source src="/videos/hero.webm" type="video/webm" />
             </video>
           ) : (
             <Image
