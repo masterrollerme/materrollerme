@@ -57,7 +57,7 @@ export function HomePage({ catalog, blocks }: { catalog: Product[]; blocks: Bloc
       setMotion(true);
       const video = banner.current;
       if (!video) return;
-      const file = narrow.matches ? "/videos/hero-mobile.webm" : "/videos/hero.webm";
+      const file = narrow.matches ? "/videos/hero-mobile.webm" : "/videos/hero.mp4";
       if (!video.currentSrc.endsWith(file)) {
         video.src = file;
         void video.play().catch(() => {});
@@ -111,7 +111,7 @@ export function HomePage({ catalog, blocks }: { catalog: Product[]; blocks: Bloc
               loop
               playsInline
               preload="metadata"
-              aria-label={ar ? "أسطوانات نحاسية بجانب خط طلاء Daetwyler" : "Copper gravure cylinders beside a Daetwyler plating line"}
+              aria-label={ar ? "أسطوانة حفر مصقولة على الماكينة" : "A polished gravure cylinder on the machine"}
             />
           ) : (
             <Image

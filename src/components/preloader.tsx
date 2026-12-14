@@ -29,7 +29,7 @@ export function Preloader() {
   return (
     <div className={`preloader ${phase === "out" ? "is-out" : ""}`} aria-hidden={phase === "out"}>
       <div className="flex flex-col items-center">
-        <Logo className="preloader__icon" />
+        <Logo className="preloader__icon" markClassName="h-14 w-14" />
         <p className="preloader__sub">{lang === "ar" ? "أم القيوين" : "Umm Al Quwain"}</p>
         <div className="preloader__bar" />
       </div>

@@ -36,8 +36,8 @@ export function Footer() {
     <footer className="mt-auto border-t border-line bg-paper">
       <div className="mx-auto grid max-w-6xl gap-12 px-5 py-16 sm:px-8 md:grid-cols-12">
         <div className="md:col-span-5">
-          <Link href="/" aria-label="Master Roller home">
-            <Logo className="h-14 w-auto" />
+          <Link href="/" aria-label={`${company.legal} home`}>
+            <Logo markClassName="h-12 w-12" />
           </Link>
           <p className="mt-3 text-[0.62rem] tracking-[0.28em] text-muted uppercase">
             {ar ? "أسطوانات · كروم · بروفة" : "Engrave · Chrome · Proof"}
