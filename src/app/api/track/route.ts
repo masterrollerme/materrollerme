@@ -26,17 +26,22 @@ export async function POST(request: Request) {
   const agent = request.headers.get("user-agent") || "";
   const device = /iPad|Tablet/i.test(agent) ? "Tablet" : /Mobi|Android|iPhone/i.test(agent) ? "Mobile" : "Desktop";
 
-  await recordEvent({ kind: eventKind, path, label, href, device });
+  let stored = await recordEvent({ kind: eventKind, path, label, href, device });
 
   const supabase = createAnonClient();
   if (supabase) {
-    await supabase.from("events").insert({
-      kind: eventKind,
-      path,
-      label: label || null,
-      href: href || null,
-    });
+    try {
+      const { error } = await supabase.from("events").insert({
+        kind: eventKind,
+        path,
+        label: label || null,
+        href: href || null,
+      });
+      if (!error) stored = true;
+    } catch {
+      // A missing events table must not turn a page view into a 500.
+    }
   }
 
-  return Response.json({ ok: true, stored: true });
+  return Response.json({ ok: true, stored });
 }

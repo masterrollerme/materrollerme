@@ -25,16 +25,18 @@ function valid(value: unknown): value is AnalyticsEvent {
 }
 
 export async function recordEvent(event: Omit<AnalyticsEvent, "at">) {
-  await mkdir(path.dirname(file), { recursive: true });
-  await appendFile(file, `${JSON.stringify({ ...event, at: new Date().toISOString() })}\n`, "utf8");
   try {
+    await mkdir(path.dirname(file), { recursive: true });
+    await appendFile(file, `${JSON.stringify({ ...event, at: new Date().toISOString() })}\n`, "utf8");
     const info = await stat(file);
-    if (info.size < 4_000_000) return;
+    if (info.size < 4_000_000) return true;
     const raw = await readFile(file, "utf8");
     const lines = raw.trim().split("\n").slice(-20000);
     await writeFile(file, `${lines.join("\n")}\n`);
+    return true;
   } catch {
-    // A full log is still useful if trimming fails.
+    // Production hosts keep the app directory read-only. A missed local log must not fail the request.
+    return false;
   }
 }
 
