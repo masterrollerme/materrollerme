@@ -13,11 +13,11 @@ export function Preloader() {
       setPhase("gone");
       return;
     }
-    const out = window.setTimeout(() => setPhase("out"), 1500);
+    const out = window.setTimeout(() => setPhase("out"), 280);
     const gone = window.setTimeout(() => {
       window.sessionStorage.setItem("mr-boot", "1");
       setPhase("gone");
-    }, 2200);
+    }, 620);
     return () => {
       window.clearTimeout(out);
       window.clearTimeout(gone);

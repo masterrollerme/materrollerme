@@ -59,7 +59,7 @@ export function Header() {
     <header className="fixed inset-x-0 top-0 z-50 border-b border-line bg-white text-ink">
       <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-3 sm:px-8">
         <Link href="/" className="shrink-0" aria-label="Master Roller home">
-          <Logo tone="ink" className="h-8 w-auto sm:h-10" />
+          <Logo tone="ink" priority className="h-8 w-auto sm:h-10" />
         </Link>
 
         <nav

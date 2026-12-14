@@ -96,6 +96,11 @@ svg {
   max-width: 100%;
 }
 
+main > section:not(.hero-bleed) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 40rem;
+}
+
 main > :not(.hero-bleed) {
   padding-top: 4.75rem;
 }
@@ -230,7 +235,7 @@ html[dir="rtl"] .btn {
 }
 
 .preloader.is-out {
-  animation: preloader-out 0.7s var(--ease-in-out) forwards;
+  animation: preloader-out 0.32s var(--ease-in-out) forwards;
 }
 
 .preloader__icon {
@@ -318,14 +323,14 @@ html[dir="rtl"] .preloader__bar::after {
 .js [data-load] {
   opacity: 0;
   transform: translateY(14px);
-  animation: load-rise 0.7s var(--ease-out) forwards;
+  animation: load-rise 0.35s var(--ease-out) forwards;
   animation-delay: var(--d, 0s);
 }
 
 .js [data-load-open] {
   clip-path: inset(100% 0 0);
-  animation: load-open 1.05s var(--ease-in-out) forwards;
-  animation-delay: var(--d, 0.12s);
+  animation: load-open 0.4s var(--ease-in-out) forwards;
+  animation-delay: var(--d, 0s);
 }
 
 .js [data-reveal] {

@@ -62,6 +62,7 @@ export function CylindersPage({ catalog }: { catalog: Product[] }) {
               width={product.width}
               height={product.height}
               className="aspect-[16/10] w-full object-cover"
+              sizes="(min-width: 640px) 50vw, 100vw"
             />
             <div className="p-5">
               <p className="text-xs tracking-[0.14em] text-blue uppercase">{familyLabel[product.family][lang]}</p>

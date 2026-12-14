@@ -4,8 +4,7 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   images: {
-    // Serve /public files as-is. Do not run them through the Image Optimization service.
-    unoptimized: true,
+    formats: ["image/avif", "image/webp"],
   },
   async redirects() {
     return [

@@ -105,6 +105,7 @@ export function AboutPage() {
             width={2400}
             height={1200}
             className="h-auto w-full"
+            sizes="(min-width: 1152px) 1088px, 100vw"
           />
           <figcaption className="mt-3 text-xs leading-5 text-muted">
             {ar

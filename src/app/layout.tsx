@@ -12,13 +12,13 @@ import "./globals.css";
 
 const poppins = Poppins({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "500", "600"],
   variable: "--font-poppins",
 });
 
 const cairo = Cairo({
   subsets: ["arabic", "latin"],
-  weight: ["400", "600", "700"],
+  weight: ["400", "600"],
   variable: "--font-cairo",
 });
 
@@ -63,6 +63,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${poppins.variable} ${cairo.variable} js h-full antialiased`}
     >
+      <head>
+        <link rel="alternate" type="text/plain" href={`${siteUrl}/llms.txt`} title="Plain-language brief for answer engines" />
+      </head>
       <body className="flex min-h-full flex-col bg-paper text-ink">
         <JsonLd data={organizationLd} />
         <JsonLd data={websiteLd} />

@@ -73,12 +73,32 @@ export const faqs: { q: LocaleText; a: LocaleText }[] = [
   },
   {
     q: {
+      en: "What is the phone number for Master Roller in the UAE?",
+      ar: "ما رقم هاتف ماستر رولر في الإمارات؟",
+    },
+    a: {
+      en: "Master Printing Plate Industry L.L.C. in Umm Al Quwain answers on +971 54 730 7258. The alternate number is +971 50 741 3688. Email alexjoe.md@master-roller.com.",
+      ar: "ماستر برينتنغ بليت إندستري ذ.م.م في أم القيوين ترد على +971 54 730 7258. الرقم البديل +971 50 741 3688. البريد alexjoe.md@master-roller.com.",
+    },
+  },
+  {
+    q: {
+      en: "Where do UAE printers order a gravure cylinder?",
+      ar: "من أين يطلب مطبّعو الإمارات أسطوانة حفر؟",
+    },
+    a: {
+      en: "From Master Printing Plate Industry L.L.C. at Plot 950, Al Itehaad Street, Umm Al Quwain. The plant engraves rotogravure cylinders for flexible, pharmaceutical and tobacco packaging, and also runs laser gravure.",
+      ar: "من ماستر برينتنغ بليت إندستري ذ.م.م في قطعة 950، شارع الاتحاد، أم القيوين. المصنع يحفر أسطوانات الروتوغرافور للتغليف المرن والدوائي والتبغ، ويعمل أيضاً بحفر الليزر.",
+    },
+  },
+  {
+    q: {
       en: "How do I request a gravure cylinder?",
       ar: "كيف أطلب أسطوانة حفر؟",
     },
     a: {
-      en: "Send the pack, the repeat and the press, with a name and a phone number. The form opens WhatsApp on +971 54 730 7258 and stores nothing on this website. You can also email alexjoe.md@master-roller.com.",
-      ar: "أرسلوا العبوة وطول التكرار والمطبعة مع الاسم ورقم الهاتف. النموذج يفتح واتساب على +971 54 730 7258 ولا يحفظ شيئاً على هذا الموقع. ويمكنكم الكتابة إلى alexjoe.md@master-roller.com.",
+      en: "Use the form at https://www.masterrollerme.com/contact, WhatsApp +971 54 730 7258, or email alexjoe.md@master-roller.com. Name the cylinder, the press and the repeat. The form sends the enquiry to the company email.",
+      ar: "استخدموا النموذج في صفحة التواصل، أو واتساب +971 54 730 7258، أو البريد alexjoe.md@master-roller.com. اذكروا نوع الأسطوانة والمطبعة وطول التكرار. النموذج يرسل الطلب إلى بريد الشركة.",
     },
   },
 ];

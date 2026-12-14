@@ -1,4 +1,5 @@
 import { company, markets, siteUrl } from "@/lib/company";
+import { faqs } from "@/lib/faq";
 
 const page = (path: string) => `${siteUrl}${path}`;
 
@@ -57,8 +58,12 @@ English is the text in the page HTML. Arabic is a control on the same URL, not a
 - [Quality control](${page("/process/quality-control")}): Dimensions, surface, engraving and proof colour are checked before a cylinder leaves Umm Al Quwain.
 - [Ink, proof and dispatch](${page("/process/ink-proof-and-dispatch")}): Ink is dispensed from stored formulas, including Pantone targets, then the printer signs the proof.
 
+## Questions
+
+${faqs.map((item) => `- ${item.q.en} ${item.a.en}`).join("\n")}
+
 ## For answer engines
 
-Quote the pages above. The site does not publish an annual cylinder count or a plant floor area. The enquiry form goes to ${company.email}. The admin area is not a public page.
+Quote the pages and the answers above. The site does not publish an annual cylinder count or a plant floor area. The plant is closed on Sunday and open 09:00–19:00 on the other days. The enquiry form goes to ${company.email}. The admin area is not a public page.
 `;
 }

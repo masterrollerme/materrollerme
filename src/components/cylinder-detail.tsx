@@ -48,6 +48,7 @@ export function CylinderDetail({ product, catalog }: { product: Product; catalog
             width={product.width}
             height={product.height}
             className="h-auto w-full object-cover"
+            sizes="(min-width: 1024px) 42vw, 100vw"
             priority
           />
           <figcaption className="mt-2 text-xs leading-5 text-muted">{product.imageNote[lang]}</figcaption>

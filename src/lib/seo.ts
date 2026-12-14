@@ -85,6 +85,12 @@ export const organizationLd = {
     longitude: company.lng,
   },
   hasMap: company.mapLink,
+  openingHoursSpecification: {
+    "@type": "OpeningHoursSpecification",
+    dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+    opens: "09:00",
+    closes: "19:00",
+  },
   areaServed: markets.map((market) => ({ "@type": "Country", name: market.en })),
   knowsAbout: [
     "Rotogravure cylinders",
@@ -121,7 +127,11 @@ export const organizationLd = {
       },
     })),
   },
-  sameAs: [company.parentSite],
+  sameAs: [
+    company.parentSite,
+    company.mapLink,
+    "https://www.google.com/maps/place/?q=place_id:ChIJoScqGEjl9T4Rimvj67WOxuM",
+  ],
 };
 
 export const websiteLd = {

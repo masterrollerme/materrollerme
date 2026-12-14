@@ -9,6 +9,7 @@ const aiAgents = [
   "ChatGPT-User",
   "OAI-SearchBot",
   "Google-Extended",
+  "GoogleOther",
   "anthropic-ai",
   "ClaudeBot",
   "Claude-SearchBot",

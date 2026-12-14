@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { company, markets } from "@/lib/company";
 import { faqs } from "@/lib/faq";
 import { useI18n } from "@/lib/i18n";
@@ -44,9 +44,28 @@ export function HomePage({ catalog, blocks }: { catalog: Product[]; blocks: Bloc
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const [motion, setMotion] = useState(true);
+  const banner = useRef<HTMLVideoElement>(null);
 
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) setMotion(false);
+  useLayoutEffect(() => {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const narrow = window.matchMedia("(max-width: 767px)");
+    const apply = () => {
+      if (reduce.matches) {
+        setMotion(false);
+        return;
+      }
+      setMotion(true);
+      const video = banner.current;
+      if (!video) return;
+      const file = narrow.matches ? "/videos/hero-mobile.webm" : "/videos/hero.webm";
+      if (!video.currentSrc.endsWith(file)) {
+        video.src = file;
+        void video.play().catch(() => {});
+      }
+    };
+    apply();
+    narrow.addEventListener("change", apply);
+    return () => narrow.removeEventListener("change", apply);
   }, []);
   const current = products[index];
 
@@ -85,17 +104,15 @@ export function HomePage({ catalog, blocks }: { catalog: Product[]; blocks: Bloc
         <div className="absolute inset-0 overflow-hidden" data-load-open style={{ ["--d" as string]: "0.15s" }}>
           {motion ? (
             <video
+              ref={banner}
               className="absolute inset-0 h-full w-full object-cover"
               autoPlay
               muted
               loop
               playsInline
-              preload="auto"
+              preload="metadata"
               aria-label={ar ? "أسطوانات نحاسية بجانب خط طلاء Daetwyler" : "Copper gravure cylinders beside a Daetwyler plating line"}
-            >
-              <source src="/videos/hero-mobile.webm" type="video/webm" media="(max-width: 767px)" />
-              <source src="/videos/hero.webm" type="video/webm" />
-            </video>
+            />
           ) : (
             <Image
               src="/images/uae/hero.webp"
@@ -338,6 +355,7 @@ export function HomePage({ catalog, blocks }: { catalog: Product[]; blocks: Bloc
               width={2400}
               height={925}
               className="aspect-[16/9] w-full object-cover"
+              sizes="(min-width: 1024px) 50vw, 100vw"
             />
             <figcaption className="mt-3 text-xs leading-5 text-muted">
               {ar
@@ -377,7 +395,7 @@ export function HomePage({ catalog, blocks }: { catalog: Product[]; blocks: Bloc
               {blocks.map((block) => (
                 <li key={block.id}>
                   <Link href={block.href || "/blocks"} className="block border border-line bg-white">
-                    <Image src={block.image} alt={block.imageAlt[lang]} width={1600} height={1000} className="aspect-[16/9] w-full object-cover" />
+                    <Image src={block.image} alt={block.imageAlt[lang]} width={1600} height={1000} className="aspect-[16/9] w-full object-cover" sizes="(min-width: 640px) 50vw, 100vw" />
                     <div className="p-5">
                       <h3 className="text-xl">{block.title[lang]}</h3>
                       <p className="mt-2 text-sm leading-6 text-muted">{block.body[lang]}</p>
@@ -393,6 +411,11 @@ export function HomePage({ catalog, blocks }: { catalog: Product[]; blocks: Bloc
       <section className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20" data-reveal id="faq">
         <p className="eyebrow">{ar ? "أسئلة" : "Questions"}</p>
         <h2 className="font-display mt-3 max-w-2xl">{ar ? "قبل أن ترسلوا الملف." : "Before you send the artwork."}</h2>
+        <p className="mt-4 max-w-2xl text-sm leading-6 text-muted">
+          {ar
+            ? "ماستر برينتنغ بليت إندستري ذ.م.م تحفر أسطوانات الروتوغرافور في أم القيوين. الإجابات أدناه من صفحات الموقع."
+            : "Master Printing Plate Industry L.L.C. engraves rotogravure cylinders in Umm Al Quwain. The answers below are the ones published on this site."}
+        </p>
         <dl className="mt-8 divide-y divide-line border-y border-line">
           {faqs.map((item) => (
             <div key={item.q.en} className="grid gap-2 py-6 md:grid-cols-12">

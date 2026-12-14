@@ -29,7 +29,7 @@ export function BlocksPage({ blocks }: { blocks: Block[] }) {
         {blocks.map((block) => (
           <li key={block.id}>
             <Link href={block.href || "/contact"} className="block border border-line bg-white">
-              <Image src={block.image} alt={block.imageAlt[lang]} width={1600} height={1000} className="aspect-[16/9] w-full object-cover" />
+              <Image src={block.image} alt={block.imageAlt[lang]} width={1600} height={1000} className="aspect-[16/9] w-full object-cover" sizes="(min-width: 768px) 50vw, 100vw" />
               <div className="p-5">
                 <h2 className="text-2xl">{block.title[lang]}</h2>
                 <p className="mt-2 text-sm leading-6 text-muted">{block.body[lang]}</p>
