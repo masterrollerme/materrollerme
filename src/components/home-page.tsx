@@ -90,7 +90,7 @@ export function HomePage({ catalog, blocks }: { catalog: Product[]; blocks: Bloc
               muted
               loop
               playsInline
-              poster="/images/uae/hero.webp"
+              preload="auto"
               aria-label={ar ? "أسطوانات نحاسية بجانب خط طلاء Daetwyler" : "Copper gravure cylinders beside a Daetwyler plating line"}
             >
               <source src="/videos/hero-mobile.webm" type="video/webm" media="(max-width: 767px)" />
