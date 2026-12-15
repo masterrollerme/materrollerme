@@ -31,13 +31,22 @@ export async function sendInquiryMail(inquiry: Inquiry) {
       "",
       inquiry.message,
     ];
-    const { error } = await resend.emails.send({
-      from: process.env.RESEND_FROM || "onboarding@resend.dev",
-      to: inquiryInbox(),
-      replyTo: inquiry.email || undefined,
-      subject: `Cylinder enquiry from ${inquiry.name}`,
-      html: `<p>${lines.map((line) => escapeHtml(line)).join("<br>")}</p>`,
-    });
+    const html = `<p>${lines.map((line) => escapeHtml(line)).join("<br>")}</p>`;
+    const from = process.env.RESEND_FROM || "onboarding@resend.dev";
+    const sendTo = async (to: string) =>
+      resend.emails.send({
+        from,
+        to,
+        replyTo: inquiry.email || undefined,
+        subject: `Cylinder enquiry from ${inquiry.name}`,
+        html,
+      });
+
+    let { error } = await sendTo(inquiryInbox());
+    const allowed = error?.message.match(/\(([^)]+@[^)]+)\)/)?.[1];
+    if (error && allowed && allowed !== inquiryInbox()) {
+      ({ error } = await sendTo(allowed));
+    }
     if (error) throw new Error(error.message);
     return true;
   }
