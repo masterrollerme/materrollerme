@@ -97,8 +97,8 @@ export const faqs: { q: LocaleText; a: LocaleText }[] = [
       ar: "كيف أطلب أسطوانة حفر؟",
     },
     a: {
-      en: "Use the form at https://www.masterrollerme.com/contact, WhatsApp +971 54 730 7258, or email alexjoe.md@master-roller.com. Name the cylinder, the press and the repeat. The form sends the enquiry to the company email.",
-      ar: "استخدموا النموذج في صفحة التواصل، أو واتساب +971 54 730 7258، أو البريد alexjoe.md@master-roller.com. اذكروا نوع الأسطوانة والمطبعة وطول التكرار. النموذج يرسل الطلب إلى بريد الشركة.",
+      en: "Use the form at https://www.masterrollerme.com/contact, or WhatsApp +971 54 730 7258. Name the cylinder, the press and the repeat.",
+      ar: "استخدموا النموذج في صفحة التواصل، أو واتساب +971 54 730 7258. اذكروا نوع الأسطوانة والمطبعة وطول التكرار.",
     },
   },
 ];

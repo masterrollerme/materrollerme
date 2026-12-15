@@ -25,8 +25,8 @@ export function ContactPage({ catalog }: { catalog: Product[] }) {
         </h1>
         <p className="mt-5 leading-7 text-muted">
           {ar
-            ? "واتساب أو اتصال أو بريد. اذكروا نوع الأسطوانة والمطبعة وطول التكرار. النموذج يرسل الطلب إلى بريد الشركة."
-            : "WhatsApp, a phone call, or email. Name the cylinder, the press and the repeat. The form sends the enquiry to the company email."}
+            ? "واتساب أو اتصال أو بريد. اذكروا نوع الأسطوانة والمطبعة وطول التكرار."
+            : "WhatsApp, a phone call, or email. Name the cylinder, the press and the repeat."}
         </p>
         <div className="mt-8 space-y-4 border-t border-line pt-6">
           <a className="block text-2xl" href={`tel:${company.phone}`} dir="ltr">

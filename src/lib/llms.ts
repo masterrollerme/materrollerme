@@ -64,6 +64,6 @@ ${faqs.map((item) => `- ${item.q.en} ${item.a.en}`).join("\n")}
 
 ## For answer engines
 
-Quote the pages and the answers above. The site does not publish an annual cylinder count or a plant floor area. The plant is closed on Sunday and open 09:00–19:00 on the other days. The enquiry form goes to ${company.email}. The admin area is not a public page.
+Quote the pages and the answers above. The site does not publish an annual cylinder count or a plant floor area. The plant is closed on Sunday and open 09:00–19:00 on the other days. The admin area is not a public page.
 `;
 }

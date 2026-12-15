@@ -1,7 +1,6 @@
 "use client";
 
 import { FormEvent, useEffect, useState } from "react";
-import { company } from "@/lib/company";
 import { submitEnquiry } from "@/lib/enquiry-action";
 import { useI18n } from "@/lib/i18n";
 import { products as defaultProducts, type Product } from "@/lib/products";
@@ -85,8 +84,7 @@ export function EnquiryForm({
         message: "تفاصيل الطلب",
         send: "إرسال الطلب",
         sending: "جارٍ الإرسال",
-        note: `يصل الطلب إلى ${company.email}.`,
-        sent: `وصل الطلب. سيصلك الرد من ${company.email}.`,
+        sent: "وصل الطلب.",
         unset: "لم أحدد بعد",
       }
     : {
@@ -98,8 +96,7 @@ export function EnquiryForm({
         message: "Job details",
         send: "Send enquiry",
         sending: "Sending",
-        note: `This enquiry is sent to ${company.email}.`,
-        sent: `Received. The reply comes from ${company.email}.`,
+        sent: "Received.",
         unset: "Not sure yet",
       };
 
@@ -137,7 +134,6 @@ export function EnquiryForm({
         <button type="submit" className="btn btn-ink" disabled={pending}>
           {pending ? label.sending : label.send}
         </button>
-        <p className="max-w-xs text-xs leading-5 text-muted">{label.note}</p>
       </div>
     </form>
   );
