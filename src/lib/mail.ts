@@ -15,8 +15,7 @@ export function mailboxReady() {
 }
 
 export function inquiryInbox() {
-  if (process.env.RESEND_API_KEY) return process.env.RESEND_TO || "masterrollerme@gmail.com";
-  return process.env.INQUIRY_TO || company.email;
+  return company.email;
 }
 
 export async function sendInquiryMail(inquiry: Inquiry) {
