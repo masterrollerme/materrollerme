@@ -1,36 +1,34 @@
-"use server";
-
 import { randomUUID } from "crypto";
 import { saveInquiry, type Inquiry } from "@/lib/inquiries";
 import { sendInquiryMail } from "@/lib/mail";
 import { products } from "@/lib/products";
 
-function text(formData: FormData, key: string, max: number) {
-  return String(formData.get(key) || "")
+function text(value: unknown, max: number) {
+  return String(value || "")
     .replace(/\s+/g, " ")
     .trim()
     .slice(0, max);
 }
 
-export async function submitEnquiry(formData: FormData): Promise<{ ok: true } | { ok: false; error: "required" | "failed" }> {
-  if (text(formData, "company_site", 200)) return { ok: true };
+export async function submitEnquiry(input: Record<string, unknown>): Promise<{ ok: true } | { ok: false; error: "required" | "failed" }> {
+  if (text(input.company_site, 200)) return { ok: true };
 
-  const name = text(formData, "name", 120);
-  const phone = text(formData, "phone", 40);
-  const message = String(formData.get("message") || "").trim().slice(0, 4000);
+  const name = text(input.name, 120);
+  const phone = text(input.phone, 40);
+  const message = String(input.message || "").trim().slice(0, 4000);
   if (!name || !phone || !message) return { ok: false, error: "required" };
 
-  const slug = text(formData, "product", 80);
+  const slug = text(input.product, 80);
   const product = products.find((item) => item.slug === slug)?.title.en ?? "";
   const inquiry: Inquiry = {
     id: randomUUID(),
     name,
-    company: text(formData, "company", 160),
+    company: text(input.company, 160),
     phone,
-    email: text(formData, "email", 160),
+    email: text(input.email, 160),
     product,
     message,
-    page: text(formData, "page", 200),
+    page: text(input.page, 200),
     created_at: new Date().toISOString(),
     emailed: false,
   };

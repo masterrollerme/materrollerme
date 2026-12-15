@@ -1,7 +1,6 @@
 "use client";
 
 import { FormEvent, useEffect, useState } from "react";
-import { submitEnquiry } from "@/lib/enquiry-action";
 import { useI18n } from "@/lib/i18n";
 import { products as defaultProducts, type Product } from "@/lib/products";
 
@@ -57,7 +56,26 @@ export function EnquiryForm({
     setError("");
     setPending(true);
     const data = new FormData(event.currentTarget);
-    const result = await submitEnquiry(data);
+    let result: { ok: true } | { ok: false; error?: string };
+    try {
+      const response = await fetch("/api/inquiries", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          name: fields.name,
+          company: fields.company,
+          phone: fields.phone,
+          email: fields.email,
+          product: fields.product,
+          message: fields.message,
+          page,
+          company_site: String(data.get("company_site") || ""),
+        }),
+      });
+      result = (await response.json()) as { ok: true } | { ok: false; error?: string };
+    } catch {
+      result = { ok: false, error: "failed" };
+    }
     setPending(false);
     if (!result.ok) {
       setError(
