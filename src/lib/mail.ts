@@ -1,15 +1,48 @@
+import { Resend } from "resend";
 import { company } from "@/lib/company";
 import type { Inquiry } from "@/lib/inquiries";
 
+function escapeHtml(value: string) {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
 export function mailboxReady() {
-  return Boolean(process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS);
+  return Boolean(process.env.RESEND_API_KEY || (process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS));
 }
 
 export function inquiryInbox() {
+  if (process.env.RESEND_API_KEY) return process.env.RESEND_TO || "masterrollerme@gmail.com";
   return process.env.INQUIRY_TO || company.email;
 }
 
 export async function sendInquiryMail(inquiry: Inquiry) {
+  if (process.env.RESEND_API_KEY) {
+    const resend = new Resend(process.env.RESEND_API_KEY);
+    const lines = [
+      `Name: ${inquiry.name}`,
+      `Company: ${inquiry.company || "-"}`,
+      `Phone: ${inquiry.phone}`,
+      `Email: ${inquiry.email || "-"}`,
+      `Cylinder: ${inquiry.product || "-"}`,
+      `Page: ${inquiry.page || "-"}`,
+      "",
+      inquiry.message,
+    ];
+    const { error } = await resend.emails.send({
+      from: process.env.RESEND_FROM || "onboarding@resend.dev",
+      to: inquiryInbox(),
+      replyTo: inquiry.email || undefined,
+      subject: `Cylinder enquiry from ${inquiry.name}`,
+      html: `<p>${lines.map((line) => escapeHtml(line)).join("<br>")}</p>`,
+    });
+    if (error) throw new Error(error.message);
+    return true;
+  }
+
   if (!mailboxReady()) return false;
   const nodemailer = await import("nodemailer");
   const port = Number(process.env.SMTP_PORT || 587);

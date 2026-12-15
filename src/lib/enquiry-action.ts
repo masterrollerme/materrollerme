@@ -44,7 +44,7 @@ export async function submitEnquiry(formData: FormData): Promise<{ ok: true } | 
   try {
     await saveInquiry(inquiry);
   } catch {
-    return { ok: false, error: "failed" };
+    if (!inquiry.emailed) return { ok: false, error: "failed" };
   }
 
   return { ok: true };
